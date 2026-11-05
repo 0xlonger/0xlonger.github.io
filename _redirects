@@ -1,0 +1,42 @@
+# Cloudflare Pages 路径规范化
+# 注意：_redirects 的 source 只能是路径，无法按域名判断；
+# lgr.pages.dev -> www.longer.xin 的 301 必须在 Cloudflare 控制台用 Bulk Redirects 配置。
+
+# 统一去掉 index.html，与 canonical / sitemap 的目录 URL 保持一致
+/index.html   /   301
+/404-submit/index.html   /404-submit/   301
+/advertise/index.html   /advertise/   301
+/products/index.html   /products/   301
+/products/Disk-Squeezer/index.html   /products/Disk-Squeezer/   301
+/products/Disk-Squeezer/download/index.html   /products/Disk-Squeezer/download/   301
+/products/MaliciousOS/index.html   /products/MaliciousOS/   301
+/products/MaliciousOS/download/index.html   /products/MaliciousOS/download/   301
+/products/NewYearCountdown/index.html   /products/NewYearCountdown/   301
+/products/NewYearCountdown/download/index.html   /products/NewYearCountdown/download/   301
+/products/QuickMAGA/index.html   /products/QuickMAGA/   301
+/products/QuickMAGA/download/index.html   /products/QuickMAGA/download/   301
+/products/QuickNorthKorea/index.html   /products/QuickNorthKorea/   301
+/products/QuickNorthKorea/download/index.html   /products/QuickNorthKorea/download/   301
+/products/UBackup/index.html   /products/UBackup/   301
+/products/UBackup/download/index.html   /products/UBackup/download/   301
+/products/Universal-Timer/index.html   /products/Universal-Timer/   301
+/products/Universal-Timer/download/index.html   /products/Universal-Timer/download/   301
+
+# 目录 URL 统一带尾斜杠，避免 /products 与 /products/ 产生重复内容
+/products   /products/   301
+/products/Disk-Squeezer   /products/Disk-Squeezer/   301
+/products/Disk-Squeezer/download   /products/Disk-Squeezer/download/   301
+/products/MaliciousOS   /products/MaliciousOS/   301
+/products/MaliciousOS/download   /products/MaliciousOS/download/   301
+/products/NewYearCountdown   /products/NewYearCountdown/   301
+/products/NewYearCountdown/download   /products/NewYearCountdown/download/   301
+/products/QuickMAGA   /products/QuickMAGA/   301
+/products/QuickMAGA/download   /products/QuickMAGA/download/   301
+/products/QuickNorthKorea   /products/QuickNorthKorea/   301
+/products/QuickNorthKorea/download   /products/QuickNorthKorea/download/   301
+/products/UBackup   /products/UBackup/   301
+/products/UBackup/download   /products/UBackup/download/   301
+/products/Universal-Timer   /products/Universal-Timer/   301
+/products/Universal-Timer/download   /products/Universal-Timer/download/   301
+/advertise   /advertise/   301
+/404-submit   /404-submit/   301

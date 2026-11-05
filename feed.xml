@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>龙ger_longer</title>
+    <link>https://www.longer.xin/</link>
+    <description>龙ger_longer 的站点页面与产品更新</description>
+    <language>zh-CN</language>
+    <atom:link href="https://www.longer.xin/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>龙ger_longer | 首页</title>
+      <link>https://www.longer.xin/</link>
+      <guid isPermaLink="true">https://www.longer.xin/</guid>
+      <description>龙ger_longer の神奇个人网站：B站科技区整活UP主与 GitHub 贡献者，有各种神奇の妙妙啸项目👍</description>
+    </item>
+    <item>
+      <title>龙ger_longer | 产品展示</title>
+      <link>https://www.longer.xin/products/</link>
+      <guid isPermaLink="true">https://www.longer.xin/products/</guid>
+      <description>龙ger_longer の神奇产品展示页，有硬盘榨干器、万能倒计时、U备份、MaliciousOS、一键恩情、一键MAGA、解冻倒计时等神秘啸程序👍</description>
+    </item>
+    <item>
+      <title>硬盘榨干器</title>
+      <link>https://www.longer.xin/products/Disk-Squeezer/</link>
+      <guid isPermaLink="true">https://www.longer.xin/products/Disk-Squeezer/</guid>
+      <description>硬盘榨干器：可以榨干电脑磁盘空间的神奇整活程序。查看功能介绍、截图与下载入口。</description>
+    </item>
+    <item>
+      <title>万能倒计时</title>
+      <link>https://www.longer.xin/products/Universal-Timer/</link>
+      <guid isPermaLink="true">https://www.longer.xin/products/Universal-Timer/</guid>
+      <description>万能倒计时：实用的倒计时工具，清楚显示距离目标时间剩余的时间。查看功能介绍、截图与下载入口。</description>
+    </item>
+    <item>
+      <title>U备份</title>
+      <link>https://www.longer.xin/products/UBackup/</link>
+      <guid isPermaLink="true">https://www.longer.xin/products/UBackup/</guid>
+      <description>U备份：实用的 U 盘备份工具，可自动将新增驱动器备份到指定目录。查看功能介绍、截图与下载入口。</description>
+    </item>
+    <item>
+      <title>MaliciousOS</title>
+      <link>https://www.longer.xin/products/MaliciousOS/</link>
+      <guid isPermaLink="true">https://www.longer.xin/products/MaliciousOS/</guid>
+      <description>MaliciousOS：超级无敌流氓操作系统，开机满屏广告，体验流氓软件！查看功能介绍、截图与下载入口。</description>
+    </item>
+    <item>
+      <title>一键恩情</title>
+      <link>https://www.longer.xin/products/QuickNorthKorea/</link>
+      <guid isPermaLink="true">https://www.longer.xin/products/QuickNorthKorea/</guid>
+      <description>一键恩情：一键感受将军的恩情！\o/ 查看功能介绍、截图与下载入口。</description>
+    </item>
+    <item>
+      <title>一键MAGA</title>
+      <link>https://www.longer.xin/products/QuickMAGA/</link>
+      <guid isPermaLink="true">https://www.longer.xin/products/QuickMAGA/</guid>
+      <description>一键MAGA：一键感受 MAGA 们对 Donald J. Trump 的热情！查看功能介绍、截图与下载入口。</description>
+    </item>
+    <item>
+      <title>解冻倒计时</title>
+      <link>https://www.longer.xin/products/NewYearCountdown/</link>
+      <guid isPermaLink="true">https://www.longer.xin/products/NewYearCountdown/</guid>
+      <description>解冻倒计时：耶咦耶咦耶咦耶哈吼～。查看功能介绍、截图与下载入口。</description>
+    </item>
+  </channel>
+</rss>
