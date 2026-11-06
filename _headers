@@ -1,0 +1,20 @@
+/advertise/
+  X-Robots-Tag: noindex
+/404-submit/
+  X-Robots-Tag: noindex
+/products/
+  X-Robots-Tag: noindex
+/products/Disk-Squeezer/download/
+  X-Robots-Tag: noindex
+/products/MaliciousOS/download/
+  X-Robots-Tag: noindex
+/products/NewYearCountdown/download/
+  X-Robots-Tag: noindex
+/products/QuickMAGA/download/
+  X-Robots-Tag: noindex
+/products/QuickNorthKorea/download/
+  X-Robots-Tag: noindex
+/products/UBackup/download/
+  X-Robots-Tag: noindex
+/products/Universal-Timer/download/
+  X-Robots-Tag: noindex
