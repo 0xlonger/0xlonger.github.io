@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 
-# HTML 片段由 JS 注入，不是独立页面；404 页自身带 noindex，允许抓取
-Disallow: /partials/
-
 Sitemap: https://www.longer.xin/sitemap.xml
