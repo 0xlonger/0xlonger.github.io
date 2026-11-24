@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lant="zh-CN">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,93 +29,93 @@
       ]
     }
     </script>
+    <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="icon" href="/assets/images/icons/MaliciousOS/icon.png" type="image/png">
 </head>
 <body>
-    <!--导航栏-->
-    <nav id="navbar" class="navbar">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar" aria-label="主导航">
         <div class="container">
-            <div class="logo">
-                <span>龙ger_longer</span>
-            </div>
-            <p class="path">
-                <a href="/" class="link">首页</a>
-                /
-                <a href="/products" class="link">产品</a>
-                /
-                <a href="#" class="link">MaliciousOS</a>
+            <a class="logo" href="/">龙ger_longer</a>
+            <p class="path" aria-label="面包屑">
+                <a href="/">首页</a>
+                <span aria-hidden="true">/</span>
+                <a href="/products/">产品</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">MaliciousOS</span>
             </p>
             <ul>
                 <li><a class="btn soft" href="/">首页</a></li>
-                <li id="nav-products" class="nav-products"></li>
-                <li><a class="btn soft" href="#author">社交平台</a></li>
-                <li><a class="btn soft" id="theme-toggle" href="javascript:void(0)" title="切换主题">🌓</a></li>
+                <li><a class="btn soft" href="/products/">产品</a></li>
+                <li><a class="btn soft" href="#author">关于Me</a></li>
+                <li><button class="btn soft" id="theme-toggle" type="button" aria-label="切换主题"></button></li>
             </ul>
         </div>
     </nav>
 
+    <main id="main">
+
     <!--主页banner-->
-    <header id="top" class="banner" style="background: url(/assets/images/backgrounds/MaliciousOS/deploying-4percent.webp); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;">
+    <header id="top" class="banner">
         <div class="container">
-            <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS</b></h1>
+            <img alt="MaliciousOS 图标" src="/assets/images/icons/MaliciousOS/icon.png" class="product_img">
+            <h1>MaliciousOS</h1>
             <p><b>您的嚎朋友值得拥有👍</b></p>
-            <a href="download" class="btn glass">前往下载</a>
+            <a href="download" class="btn">前往下载</a>
         </div>
     </header>
 
     <!--详情-->
-    <section id="details" class="section light-bg">
+    <section id="details" class="section">
         <div class="container">
-            <h2><b>介绍</b></h2>
+            <h2>介绍</h2>
             <div class="product-intros area-intros">
                 <div class="product-introarea">
                     <div class="product-introarea-text">
                         <p>仅仅单个ISO镜像文件便可达</p>
-                        <h3><b>整整19.5GB！</b></h3>
+                        <h3>整整19.5GB！</h3>
                     </div>
-                    <img src="/assets/images/screenshots/MaliciousOS/attribute.webp" alt="MaliciousOS_introduce_pic1.png" class="intro_img vertical">
+                    <img loading="lazy" decoding="async" alt="MaliciousOS ISO 镜像大小 19.5GB" src="/assets/images/screenshots/MaliciousOS/attribute.webp" class="intro_img vertical">
                 </div>
                 <div class="product-introarea">
                     <div class="product-introarea-text">
-                        <h3><b>开机预装</b></h3>
+                        <h3>开机预装</h3>
                         <p>360+2345+longer全家桶，鲁大师，steam游戏中心，驱动精灵，快压，flash中心，ABC看图，小黑记事本……</p>
                     </div>
-                    <img src="/assets/images/screenshots/MaliciousOS/screen-desktop.webp" alt="MaliciousOS_introduce_pic1.png" class="intro_img">
+                    <img loading="lazy" decoding="async" alt="MaliciousOS 桌面预装软件" src="/assets/images/screenshots/MaliciousOS/screen-desktop.webp" class="intro_img">
                 </div>
                 <div class="product-introarea">
                     <div class="product-introarea-text">
                         <p>开机即送</p>
-                        <h3><b>满屏广告大礼包</b></h3>
+                        <h3>满屏广告大礼包</h3>
                     </div>
-                    <img src="/assets/images/screenshots/MaliciousOS/screen.webp" alt="MaliciousOS_introduce_pic1.png" class="intro_img">
+                    <img loading="lazy" decoding="async" alt="MaliciousOS 开机满屏广告" src="/assets/images/screenshots/MaliciousOS/screen.webp" class="intro_img">
                 </div>
             </div>
         </div>
     </section>
 
     <!--B站视频-->
-    <section id="bilibili_video" class="section light-bg">
+    <section id="bilibili_video" class="section">
         <div class="container">
-            <h2><b>B站视频</b></h2>
+            <h2>B站视频</h2>
             <div class="embed-wrapper ratio-16-9">
-                <iframe src="https://player.bilibili.com/player.html?bvid=BV1npYxzuEqP" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" class="embed-content"></iframe>
+                <iframe src="https://player.bilibili.com/player.html?bvid=BV1npYxzuEqP" title="哔哩哔哩视频播放器" loading="lazy" allowfullscreen class="embed-content"></iframe>
             </div>
         </div>
     </section>
 
     <!--制作者-->
-    <section id="author" class="section light-bg">
+    <section id="author" class="section">
         <div class="container">
-            <h2><b>制作者</b></h2>
+            <h2>制作者</h2>
             <div class="profile">
-                <img src="/assets/images/avatars/龙ger_longer.webp" alt="Profile Picture" class="profile_img">
+                <img alt="龙ger_longer 的头像" src="/assets/images/avatars/龙ger_longer.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>龙ger_longer：科技区整活UP主 | GitHub贡献者 | MaliciousOS主制作者</p>
                     <p>简介：QQ交流群：975059383，目前粉丝量可以私信必回，更新完全随缘，记得三连！[doge]</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/3493110082439389" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
@@ -127,70 +127,60 @@
                     </div>
                 </div>
             </div>
-            <br><br>
             <div class="profile">
-                <img src="/assets/images/avatars/WinSxS-NT.webp" alt="Profile Picture" class="profile_img">
+                <img alt="WinSxS-NT 的头像" src="/assets/images/avatars/WinSxS-NT.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>WinSxS-NT：MaliciousOS制作与贡献者之一</p>
                     <p>简介：科技區furry，暫無設定</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/3546829882919564" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
                     </div>
                 </div>
             </div>
-            <br><br>
             <div class="profile">
-                <img src="/assets/images/avatars/360度无死角滑稽君.webp" alt="Profile Picture" class="profile_img">
+                <img alt="360度无死角滑稽君 的头像" src="/assets/images/avatars/360度无死角滑稽君.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>360度无死角滑稽君：MaliciousOS制作与贡献者之一</p>
                     <p>简介：只是一个平平无奇的浏览器和滑稽君，虽然夹带360（</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/3494366037412538" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
                     </div>
                 </div>
             </div>
-            <br><br>
             <div class="profile">
-                <img src="/assets/images/avatars/mougou666.webp" alt="Profile Picture" class="profile_img">
+                <img alt="mougou666 的头像" src="/assets/images/avatars/mougou666.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>mougou666：MaliciousOS制作与贡献者之一</p>
                     <p>简介：这个人竟然有填简介哼哼哼啊啊啊啊啊啊！</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/1290200155" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
                     </div>
                 </div>
             </div>
-            <br><br>
             <div class="profile">
-                <img src="/assets/images/avatars/寒带gird.webp" alt="Profile Picture" class="profile_img">
+                <img alt="寒带gird 的头像" src="/assets/images/avatars/寒带gird.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>寒带gird：MaliciousOS制作与贡献者之一</p>
                     <p>简介：大家好，我是寒带gird（原名变魔术的寒带巨人）</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/520067255" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
                     </div>
                 </div>
             </div>
-            <br><br>
             <div class="profile">
-                <img src="/assets/images/avatars/乗芷.webp" alt="Profile Picture" class="profile_img">
+                <img alt="乗芷 的头像" src="/assets/images/avatars/乗芷.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>乗芷：MaliciousOS制作与贡献者之一</p>
                     <p>简介：点击输入文本</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/3546768318925461" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
@@ -200,24 +190,14 @@
         </div>
     </section>
 
-    <!--前往下载-->
-    <section class="banner" style="background: url(/assets/images/backgrounds/MaliciousOS/deploying-97percent.webp); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;">
-        <div class="container">
-            <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS</b></h1>
-            <p><b>您的嚎朋友值得拥有👍</b></p>
-            <a href="download" class="btn glass">前往下载</a>
-        </div>
-    </section>
-
     <!--推荐内容-->
     <section id="ad"></section>
+    </main>
 
     <!--页脚-->
-    <footer id="footer"></footer>
+    <footer id="footer" class="site-footer"></footer>
 
     <script src="/js/script.js"></script>
-    <script src="/js/nav-products.js"></script>
     <script src="/js/ad.js"></script>
     <script src="/js/footer.js"></script>
 

@@ -28,39 +28,49 @@
       ]
     }
     </script>
+    <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="icon" href="/assets/images/icons/UBackup/icon.png" type="image/png">
 </head>
 <body>
-    <!--导航栏-->
-    <nav id="navbar" class="navbar">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar" aria-label="主导航">
         <div class="container">
-            <div class="logo">
-                <span>龙ger_longer</span>
-            </div>
-            <p class="path">
-                <a href="/" class="link">首页</a>
-                /
-                <a href="/products" class="link">产品</a>
-                /
-                <a href="../" class="link">U备份</a>
-                /
-                <a href="#" class="link">下载</a>
+            <a class="logo" href="/">龙ger_longer</a>
+            <p class="path" aria-label="面包屑">
+                <a href="/">首页</a>
+                <span aria-hidden="true">/</span>
+                <a href="/products/">产品</a>
+                <span aria-hidden="true">/</span>
+                <a href="../">U备份</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">下载</span>
             </p>
             <ul>
                 <li><a class="btn soft" href="/">首页</a></li>
-                <li id="nav-products" class="nav-products"></li>
-                <li><a class="btn soft" href="#author">社交平台</a></li>
-                <li><a class="btn soft" id="theme-toggle" href="javascript:void(0)" title="切换主题">🌓</a></li>
+                <li><a class="btn soft" href="/products/">产品</a></li>
+                <li><a class="btn soft" href="#author">关于Me</a></li>
+                <li><button class="btn soft" id="theme-toggle" type="button" aria-label="切换主题"></button></li>
             </ul>
         </div>
     </nav>
 
-    <!--下载-->
-    <section id="download" class="section light-bg" style="padding-top: 128px">
+    <main id="main">
+
+    <header class="page-head">
         <div class="container">
-            <h2><b>下载</b></h2>
+            <p class="eyebrow">Download / 下载</p>
+                <h1>下载U备份</h1>
+            <p class="lead">选择站内压缩包、蓝奏云或 GitHub Releases。</p>
+        </div>
+    </header>
+
+    <!--下载-->
+    <section id="download" class="section">
+        <div class="container">
+            <h2>选择版本</h2>
             <div class="product-intros">
+                <!-- 官方直链下载 -->
                 <a href="UBackup.zip" title="点击下载最新版" class="product-intro golden">
                     <h3>最新版-1.1版本</h3>
                     <ul>
@@ -93,16 +103,15 @@
     </section>
 
     <!--制作者-->
-    <section id="author" class="section light-bg">
+    <section id="author" class="section">
         <div class="container">
-            <h2><b>制作者</b></h2>
+            <h2>制作者</h2>
             <div class="profile">
-                <img src="/assets/images/avatars/龙ger_longer.webp" alt="Profile Picture" class="profile_img">
+                <img alt="龙ger_longer 的头像" src="/assets/images/avatars/龙ger_longer.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>龙ger_longer：科技区整活UP主 | GitHub贡献者 | U备份制作者</p>
                     <p>简介：QQ交流群：975059383，目前粉丝量可以私信必回，更新完全随缘，记得三连！[doge]</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/3493110082439389" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
@@ -117,19 +126,14 @@
         </div>
     </section>
 
-    <!--前往下载-->
-    <section class="section light-bg" style="text-align: center;">
-        <a href="#download" class="btn">前往下载</a>
-    </section>
-
     <!--推荐内容-->
     <section id="ad"></section>
+    </main>
 
     <!--页脚-->
-    <footer id="footer"></footer>
+    <footer id="footer" class="site-footer"></footer>
 
     <script src="/js/script.js"></script>
-    <script src="/js/nav-products.js"></script>
     <script src="/js/ad.js"></script>
     <script src="/js/footer.js"></script>
 </body>

@@ -2,6 +2,8 @@
   X-Robots-Tag: noindex
 /404-submit/
   X-Robots-Tag: noindex
+/acknowledgments/
+  X-Robots-Tag: noindex
 /partials/*
   X-Robots-Tag: noindex
 /products/Disk-Squeezer/download/

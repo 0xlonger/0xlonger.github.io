@@ -1,137 +1,132 @@
-<section class="section light-bg">
-    <link rel="stylesheet" href="/css/style.css">
+<div class="section">
     <div class="container">
-        <h2><b>推荐内容</b></h2>
-        <p style="justify-self: center;">您可能感兴趣的其它内容</p>
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">More / 更多</p>
+                <h2>推荐内容</h2>
+            </div>
+            <p class="section-meta">LongerMC · 官方推荐</p>
+        </div>
+        <p class="lead">除了作品，这里还有一些可能感兴趣的内容。</p>
 
-        <!-- 官方推荐：站长自己的 Minecraft 服务器。外框跟随本站（圆角、发光、悬停放大），里面是 mc.longer.xin 的像素风 -->
+        <!-- 官方推荐：站长的 Minecraft 服务器（OreUI 视觉 / 纯 HTML + CSS + JS） -->
         <div class="lmc" id="lmc">
-            <div class="lmc-body">
-                <div class="lmc-tags">
-                    <span class="lmc-official">官方推荐</span>
-                    <span>站长自己の神奇服务器</span>
-                </div>
-                <p class="lmc-wordmark">LONGER<em>MC</em></p>
-                <h3>龙ger_longer の神奇 <span>Minecraft</span> 生存服务器</h3>
-                <p class="lmc-desc">Java 版 1.21.11 生存，领地保护、箱子商店、跨版本进入，长期存档。非营利、无充值，复制地址即可进服游玩。</p>
-                <div class="lmc-ip">
-                    <span class="lmc-ip-text">
-                        <span class="lmc-label">SERVER ADDRESS</span>
-                        <code>play.mc.longer.xin</code>
-                    </span>
-                    <button class="lmc-copy" type="button" data-lmc-copy="play.mc.longer.xin" aria-label="复制服务器地址 play.mc.longer.xin">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h11v14h-4M4 8h11v13H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-                        <span>复制</span>
-                    </button>
-                </div>
-                <div class="lmc-foot">
-                    <a class="lmc-btn" href="https://mc.longer.xin/" target="_blank">
-                        前往服务器网站
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-                    </a>
-                    <span class="lmc-live" hidden><i></i><span></span></span>
+            <div class="lmc-announce">
+                <span class="lmc-announce-badge">声明</span>
+                <p>本服务器<b>非营利</b>：承诺<b>至少 2027 年 10 月前</b>不开设任何充值入口，也请勿赞助。<a href="https://mc.longer.xin/#nonprofit" target="_blank" rel="noopener">查看完整说明</a></p>
+            </div>
+
+            <div class="lmc-hero">
+                <img class="lmc-hero-bg" src="/assets/images/ads/longermc-hero.webp" alt="" width="1366" height="705" loading="lazy" decoding="async">
+                <span class="lmc-hero-shade" aria-hidden="true"></span>
+
+                <div class="lmc-main">
+                    <div class="lmc-eyebrow">
+                        <span class="lmc-eyebrow-brand">LONGERMC</span>
+                        <span class="lmc-eyebrow-div" aria-hidden="true"></span>
+                        <span>JAVA EDITION · 1.21.11</span>
+                    </div>
+                    <p class="lmc-wordmark">LONGER<em>MC</em></p>
+                    <h3>龙ger_longer の神奇 <span>Minecraft</span> 生存服务器</h3>
+                    <p class="lmc-desc">原版 1.21.11 生存，领地保护、箱子商店、跨版本进入，长期存档。非营利、无充值，申请白名单后即可进服。</p>
+
+                    <div class="lmc-ip">
+                        <span class="lmc-ip-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20v-4M10 20v-7M15 20V9M20 20V4"/></svg>
+                        </span>
+                        <span class="lmc-ip-text">
+                            <span class="lmc-label">SERVER ADDRESS</span>
+                            <code>play.mc.longer.xin</code>
+                        </span>
+                        <button class="lmc-copy" type="button" data-lmc-copy="play.mc.longer.xin" aria-label="复制服务器地址 play.mc.longer.xin">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h11v14h-4M4 8h11v13H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                            <span data-lmc-copy-label>复制</span>
+                        </button>
+                    </div>
+
+                    <div class="lmc-actions">
+                        <a class="lmc-btn" href="https://mc.longer.xin/whitelist/" target="_blank" rel="noopener">
+                            立即加入
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </a>
+                        <a class="lmc-btn lmc-btn--ghost" href="https://mc.longer.xin/" target="_blank" rel="noopener">服务器网站</a>
+                        <a class="lmc-quiet" href="https://mc.longer.xin/#status" target="_blank" rel="noopener">服务器状态</a>
+                    </div>
+
+                    <div class="lmc-live" aria-live="polite">
+                        <span class="lmc-dot" aria-hidden="true"></span>
+                        <span class="lmc-live-text">正在连接服务器…</span>
+                        <span class="lmc-live-sep" aria-hidden="true"></span>
+                        <span class="lmc-live-count"><b>—</b> 位玩家在线</span>
+                    </div>
                 </div>
             </div>
-            <div class="lmc-art" aria-hidden="true">
-                <span class="lmc-tag">SURVIVAL</span>
-                <span class="lmc-tag lmc-tag--gold">1.21.11</span>
-                <svg viewBox="0 0 400 300">
-                    <defs>
-                        <linearGradient id="lmc-g-top" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#8ae66c"/><stop offset="1" stop-color="#57ad3f"/></linearGradient>
-                        <linearGradient id="lmc-g-dirt-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d4830"/><stop offset="1" stop-color="#523524"/></linearGradient>
-                        <linearGradient id="lmc-g-dirt-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5c3b"/><stop offset="1" stop-color="#68432b"/></linearGradient>
-                        <linearGradient id="lmc-g-stone-top" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#a3b0c2"/><stop offset="1" stop-color="#76839a"/></linearGradient>
-                        <linearGradient id="lmc-g-stone-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d586b"/><stop offset="1" stop-color="#3b4554"/></linearGradient>
-                        <linearGradient id="lmc-g-stone-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#626e82"/><stop offset="1" stop-color="#4a5568"/></linearGradient>
-                        <radialGradient id="lmc-g-shadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-                        <g id="lmc-grass">
-                            <polygon points="0,-48 96,0 0,48 -96,0" fill="url(#lmc-g-top)"/>
-                            <polygon points="-96,0 0,48 0,118 -96,70" fill="url(#lmc-g-dirt-l)"/>
-                            <polygon points="0,48 96,0 96,70 0,118" fill="url(#lmc-g-dirt-r)"/>
-                            <polygon points="-96,0 0,48 0,62 -96,14" fill="#63c94a"/>
-                            <polygon points="0,48 96,0 96,14 0,62" fill="#4fa83a"/>
-                            <path d="M-40,-20 l14,7 -14,7 -14,-7z" fill="#a6f28b" opacity=".5"/>
-                            <path d="M24,-8 l12,6 -12,6 -12,-6z" fill="#4a9a35" opacity=".45"/>
-                            <path d="M-76,30 l12,6 -12,6 -12,-6z" fill="#3f2719" opacity=".4"/>
-                            <path d="M46,40 l12,6 -12,6 -12,-6z" fill="#4b2d1c" opacity=".28"/>
-                        </g>
-                        <g id="lmc-stone">
-                            <polygon points="0,-48 96,0 0,48 -96,0" fill="url(#lmc-g-stone-top)"/>
-                            <polygon points="-96,0 0,48 0,118 -96,70" fill="url(#lmc-g-stone-l)"/>
-                            <polygon points="0,48 96,0 96,70 0,118" fill="url(#lmc-g-stone-r)"/>
-                        </g>
-                    </defs>
-                    <ellipse cx="200" cy="262" rx="124" ry="20" fill="url(#lmc-g-shadow)"/>
-                    <g class="lmc-bob">
-                        <use href="#lmc-grass" transform="translate(200 146) scale(.82)"/>
-                        <!-- 方块上的橡树 -->
-                        <g transform="translate(170 104) scale(.72)">
-                            <rect x="14" y="18" width="8" height="26" fill="#4a2c1a"/>
-                            <rect x="16" y="18" width="2" height="26" fill="#6b4026"/>
-                            <rect x="0" y="10" width="36" height="8" fill="#35702a"/>
-                            <rect x="0" y="2" width="36" height="8" fill="#3f8a2f"/>
-                            <rect x="6" y="-8" width="24" height="10" fill="#4aa338"/>
-                            <rect x="12" y="-16" width="12" height="8" fill="#5cbb45"/>
-                        </g>
-                        <!-- 方块上的小猫 -->
-                        <g transform="translate(230 136) scale(.82)">
-                            <rect x="-11" y="-14" width="4" height="4" fill="#e8b76a"/>
-                            <rect x="-9" y="-14" width="13" height="14" fill="#e8b76a"/>
-                            <rect x="-2" y="-24" width="14" height="12" fill="#f0c97e"/>
-                            <rect x="-2" y="-28" width="4" height="4" fill="#f0c97e"/>
-                            <rect x="8" y="-28" width="4" height="4" fill="#f0c97e"/>
-                            <rect x="1" y="-21" width="3" height="3" fill="#57a64a"/>
-                            <rect x="7" y="-21" width="3" height="3" fill="#57a64a"/>
-                            <rect x="-9" y="0" width="5" height="4" fill="#d9a54f"/>
-                            <rect x="0" y="0" width="5" height="4" fill="#d9a54f"/>
-                        </g>
-                    </g>
-                    <!-- 漂浮的钻石矿与金矿 -->
-                    <g class="lmc-bob lmc-bob--b">
-                        <use href="#lmc-stone" transform="translate(72 88) scale(.34)"/>
-                        <g transform="translate(72 88) scale(.34)">
-                            <path d="M-18,-12 l13,7 -13,7 -13,-7z" fill="#65dbe8"/>
-                            <path d="M38,4 l10,6 -10,6 -10,-6z" fill="#3fbccd"/>
-                            <path d="M-58,38 l11,7 -11,7 -11,-7z" fill="#5ad2df"/>
-                            <path d="M34,66 l11,7 -11,7 -11,-7z" fill="#3fbccd"/>
-                        </g>
-                    </g>
-                    <g class="lmc-bob lmc-bob--c">
-                        <use href="#lmc-stone" transform="translate(338 196) scale(.27)"/>
-                        <g transform="translate(338 196) scale(.27)">
-                            <path d="M-24,-10 l13,7 -13,7 -13,-7z" fill="#f2c14e"/>
-                            <path d="M32,2 l10,6 -10,6 -10,-6z" fill="#d9a531"/>
-                            <path d="M-52,44 l11,7 -11,7 -11,-7z" fill="#f2c14e"/>
-                            <path d="M30,70 l11,7 -11,7 -11,-7z" fill="#d9a531"/>
-                        </g>
-                    </g>
-                    <g fill="#8ae66f">
-                        <rect x="40" y="186" width="6" height="6"/>
-                        <rect x="120" y="42" width="5" height="5"/>
-                        <rect x="352" y="96" width="5" height="5"/>
-                        <rect x="300" y="44" width="4" height="4" fill="#f2c14e"/>
-                        <rect x="96" y="240" width="4" height="4" fill="#f2c14e"/>
-                    </g>
-                </svg>
+
+            <div class="lmc-console">
+                <div class="lmc-server">
+                    <span class="lmc-server-icon">
+                        <img src="/assets/images/ads/longermc-icon.jpg" alt="" width="56" height="56" loading="lazy" decoding="async">
+                    </span>
+                    <span class="lmc-server-meta">
+                        <span class="lmc-server-name">LongerMC <span class="lmc-version">1.21.11</span><span class="lmc-edition">JAVA</span></span>
+                        <span class="lmc-motd">原版生存服务器</span>
+                        <span class="lmc-server-addr">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 20v-4M10 20v-7M15 20V9M20 20V4"/></svg>
+                            <code>play.mc.longer.xin</code>
+                        </span>
+                    </span>
+                    <span class="lmc-server-side">
+                        <span class="lmc-state"><span class="lmc-dot" aria-hidden="true"></span><span class="lmc-state-text">检测中</span></span>
+                        <span class="lmc-ping" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                    </span>
+                </div>
+
+                <div class="lmc-stats">
+                    <div class="lmc-stat">
+                        <span class="lmc-stat-top"><span class="lmc-stat-label">在线玩家</span><span class="lmc-stat-index">01</span></span>
+                        <span class="lmc-stat-value lmc-stat-players">—</span>
+                        <span class="lmc-stat-note">实时同步</span>
+                    </div>
+                    <div class="lmc-stat">
+                        <span class="lmc-stat-top"><span class="lmc-stat-label">游戏版本</span><span class="lmc-stat-index">02</span></span>
+                        <span class="lmc-stat-value lmc-stat-version">1.21.11</span>
+                        <span class="lmc-stat-note">原版核心</span>
+                    </div>
+                    <button class="lmc-stat lmc-stat-copy" type="button" data-lmc-copy="play.mc.longer.xin" aria-label="复制服务器地址 play.mc.longer.xin">
+                        <span class="lmc-stat-top"><span class="lmc-stat-label">服务器地址</span><span class="lmc-stat-index">03</span></span>
+                        <span class="lmc-stat-value lmc-stat-ip"><code>play.mc.longer.xin</code></span>
+                        <span class="lmc-stat-note" data-lmc-copy-label>点击复制</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lmc-banner">
+                <img class="lmc-banner-bg" src="/assets/images/ads/longermc-banner.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                <span class="lmc-banner-shade" aria-hidden="true"></span>
+                <div class="lmc-banner-text">
+                    <span class="lmc-banner-kicker">READY TO PLAY</span>
+                    <p>想要加入我们？<span>现在即可！</span></p>
+                    <small>Java 版 1.21.11 · 支持跨版本进入 · 原版白名单</small>
+                </div>
+                <a class="lmc-btn" href="https://mc.longer.xin/whitelist/" target="_blank" rel="noopener">
+                    申请白名单
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                </a>
             </div>
         </div>
 
-        <div class="product-intros" style="margin-top: 36px;">
-            <a href="/404-submit/" target="_blank" class="product-intro" style="padding: 0;">
-                <img src="/assets/images/ads/404-submit.webp" style="width: 100%; height: auto;object-fit: cover;">
+        <div class="product-intros ad-cards">
+            <a href="/404-submit/" class="product-intro">
+                <img class="product-intro-media" src="/assets/images/ads/404-submit.webp" alt="404 页面投稿预览" loading="lazy" decoding="async">
                 <h3>404 页面投稿</h3>
-                <p>欢迎来投稿 404 页面的背景图和文字！让 404 页面变得更有趣！</p>
+                <p>投稿背景图和文案，让 404 页面变得更有趣。</p>
             </a>
-            <a href="/advertise/" target="_blank" class="product-intro" style="padding: 0;">
-                <img src="/assets/images/404.gif" style="width: 100%; height: auto;object-fit: cover;">
-                <h3>广告位招租</h3>
-                <p>欢迎来投放广告！点击可查看详情</p>
-            </a>
-            <a href="/advertise/" target="_blank" class="product-intro" style="padding: 0;">
-                <img src="/assets/images/404.gif" style="width: 100%; height: auto;object-fit: cover;">
-                <h3>广告位招租</h3>
-                <p>欢迎来投放广告！点击可查看详情</p>
+            <a href="/advertise/" class="product-intro">
+                <div class="ad-slot" aria-hidden="true"><span>AD</span><small>广告位招租</small></div>
+                <h3>广告位</h3>
+                <p>页脚友情链接与推荐内容位，欢迎来洽谈。</p>
+                <span class="text-link">查看投放方式 →</span>
             </a>
         </div>
     </div>
-</section>
+</div>

@@ -1,21 +1,31 @@
-document.getElementById('author-button-container').addEventListener('click', function(e) {
-    const btn = e.target.closest('[data-author]');
-    if (btn) {
-        switchToSystem(btn.dataset.author);
-    }
-});
+const tabs = document.getElementById('author-button-container');
+
+if (tabs) {
+    tabs.addEventListener('click', function (event) {
+        const button = event.target.closest('button[data-author]');
+        if (button) switchToSystem(button.dataset.author);
+    });
+
+    // 左右方向键在制作者之间切换
+    tabs.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        const buttons = Array.from(tabs.querySelectorAll('button[data-author]'));
+        const current = buttons.indexOf(document.activeElement);
+        if (current === -1) return;
+        event.preventDefault();
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        const next = buttons[(current + step + buttons.length) % buttons.length];
+        next.focus();
+        switchToSystem(next.dataset.author);
+    });
+}
 
 function switchToSystem(author) {
-    // 切换按钮的选中状态
-    document.querySelectorAll('[data-author]').forEach(el => {
-        // 只处理button
-        if (el.tagName === 'BUTTON') {
-            const isTarget = el.dataset.author === author;
-            el.setAttribute('aria-selected', isTarget ? 'true' : 'false');
-        }
+    document.querySelectorAll('#author-button-container button[data-author]').forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.author === author));
     });
-    // 切换系统面板显示状态
-    document.querySelectorAll('.system-panel').forEach(panel => {
+
+    document.querySelectorAll('.system-panel').forEach(function (panel) {
         panel.classList.toggle('hidden', panel.dataset.author !== author);
     });
 }

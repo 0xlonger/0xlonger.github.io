@@ -30,73 +30,105 @@
       ]
     }
     </script>
+    <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+    <script>
+    /* 首屏随机背景：横屏、竖屏各一份，切换方向时由 CSS 按 orientation 选用 */
+    (function () {
+        var heroImages = [
+            {
+                landscape: '/assets/images/backgrounds/hero/hero.webp',
+                portrait: '/assets/images/backgrounds/hero/hero.webp'
+            }
+        ];
+        var index = Math.floor(Math.random() * heroImages.length);
+        document.documentElement.style.setProperty('--hero-image-landscape', 'url("' + heroImages[index].landscape + '")');
+        document.documentElement.style.setProperty('--hero-image-portrait', 'url("' + heroImages[index].portrait + '")');
+    })();
+    </script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="shortcut icon" href="favicon.ico">
 </head>
-<body>
+<body class="home">
     <!-- 导航栏 -->
-    <nav id="navbar" class="navbar">
+    <nav id="navbar" class="navbar" aria-label="主导航">
         <div class="container">
-            <div class="logo">
-                <span style="margin-right: 0;">龙ger_longer</span>
-            </div>
+            <a class="logo" href="/">龙ger_longer</a>
             <ul>
-                <li><a class="btn soft" href="#home">首页</a></li>
                 <li><a class="btn soft" href="#products">产品</a></li>
                 <li><a class="btn soft" href="#about">关于Me</a></li>
-                <li><a class="btn soft" id="theme-toggle" href="javascript:void(0)" title="切换主题">🌓</a></li>
+                <li><a class="btn soft" href="/products/">全部作品</a></li>
+                <li><button class="btn soft" id="theme-toggle" type="button" aria-label="切换主题"></button></li>
             </ul>
         </div>
     </nav>
 
-    <!-- 主页Banner -->
-    <header id="home" class="banner gradient">
-        <div class="container">
-            <img src="/assets/images/avatars/龙ger_longer.webp" alt="UP主头像" class="profile_img">
-            <h1>龙ger_longer</h1>
-            <p>B站科技区整活UP主 | GitHub贡献者</p>
-            <a href="#products" class="btn glass">产品展示</a>
-            <a href="#about" class="btn glass">关于Me</a>
-        </div>
-    </header>
-
-    <!-- 产品展示 -->
-    <section id="products" class="section light-bg"></section>
-    <div class="container" style="text-align: center; align-self: center;">
-        <a href="/products" class="btn">查看更多产品</a>
-    </div>
-
-    <!-- 关于Me -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2><b>关于Me</b></h2>
-            <div class="profile">
-                <img src="/assets/images/avatars/龙ger_longer.webp" alt="profile picture" class="profile_img">
-                <div class="bio">
-                    <b>
-                    <p>B站科技区整活UP主 | GitHub贡献者</p>
-                    <p>简介：QQ交流群：975059383，目前粉丝量可以私信必回，更新完全随缘，记得三连！[doge]</p>
-                    </b>
-                    <!-- 社交媒体链接 -->
-                    <div class="social-links">
-                        <a href="https://space.bilibili.com/3493110082439389" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
-                        <a href="https://www.douyin.com/user/MS4wLjABAAAALLOTkiJC-CS7B7O2qETspuEiTEy9gg4DMLvd7dKxdIs" target="_blank" class="btn douyin">抖音</a>
-                        <a href="https://www.ixigua.com/home/308276834862408" target="_blank" class="btn xigua">西瓜视频</a>
-                        <a href="https://www.toutiao.com/c/user/token/MS4wLjABAAAAxkLNY3Z7gbYJdfK0zdDK7uKG-jKFtMxmFeBk_M_yl3w" target="_blank" class="btn toutiao">今日头条</a>
-                        <a href="https://www.kuaishou.com/profile/3x2kzmpqxkh9ngk" target="_blank" class="btn kuaishou">快手</a>
-                        <a href="https://github.com/0xlonger" target="_blank" class="btn github">GitHub个人主页</a>
+    <main id="main">
+        <!-- 首屏 -->
+        <header id="home" class="home-hero">
+            <div class="hero-bg-wrap" aria-hidden="true"><div class="hero-bg"></div></div>
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-main">
+                        <div class="hero-identity">
+                            <img src="/assets/images/avatars/龙ger_longer.webp" alt="龙ger_longer 的头像" class="profile_img" width="64" height="64">
+                            <div>
+                                <p class="eyebrow">整活 UP 主 · 独立开发</p>
+                                <h1>龙ger_longer</h1>
+                            </div>
+                        </div>
+                        <p class="hero-lead">B站神秘的科技区整活UP主 · GitHub 贡献者。做一些神秘的妙妙啸程序。</p>
+                        <div class="hero-actions">
+                            <a href="#products" class="btn">浏览作品</a>
+                            <a href="/products/" class="text-link">查看全部产品 →</a>
+                        </div>
+                        <dl class="hero-stats">
+                            <div><dt>作品数</dt><dd>07</dd></div>
+                            <div><dt>主要平台</dt><dd>哔哩哔哩 · GitHub</dd></div>
+                            <div><dt>更新间隔</dt><dd>随缘</dd></div>
+                        </dl>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </header>
 
-    <!--推荐内容-->
-    <section id="ad"></section>
+        <!-- 产品展示 -->
+        <section id="products" class="section"></section>
 
+        <!-- 关于Me -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">02 / About</p>
+                        <h2>关于Me</h2>
+                    </div>
+                    <p class="section-meta">哔哩哔哩 · GitHub · QQ 975059383</p>
+                </div>
+                <div class="profile">
+                    <img src="/assets/images/avatars/龙ger_longer.webp" alt="龙ger_longer 的头像" class="profile_img" width="52" height="52">
+                    <div class="bio">
+                        <p>B站科技区整活UP主 | GitHub 贡献者</p>
+                        <p>QQ 交流群：975059383。粉丝私信基本会回，更新完全随缘，记得三连！[doge]</p>
+                        <div class="social-links">
+                            <a href="https://space.bilibili.com/3493110082439389" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
+                            <a href="https://www.douyin.com/user/MS4wLjABAAAALLOTkiJC-CS7B7O2qETspuEiTEy9gg4DMLvd7dKxdIs" target="_blank" class="btn douyin">抖音</a>
+                            <a href="https://www.ixigua.com/home/308276834862408" target="_blank" class="btn xigua">西瓜视频</a>
+                            <a href="https://www.toutiao.com/c/user/token/MS4wLjABAAAAxkLNY3Z7gbYJdfK0zdDK7uKG-jKFtMxmFeBk_M_yl3w" target="_blank" class="btn toutiao">今日头条</a>
+                            <a href="https://www.kuaishou.com/profile/3x2kzmpqxkh9ngk" target="_blank" class="btn kuaishou">快手</a>
+                            <a href="https://github.com/0xlonger" target="_blank" class="btn github">GitHub 个人主页</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 推荐内容 -->
+        <section id="ad"></section>
+    </main>
 
     <!-- 页脚 -->
-    <footer id="footer"></footer>
+    <footer id="footer" class="site-footer"></footer>
 
     <script src="/js/script.js"></script>
     <script src="/js/products.js"></script>

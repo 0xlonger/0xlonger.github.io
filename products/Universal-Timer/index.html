@@ -29,48 +29,49 @@
       ]
     }
     </script>
+    <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="icon" href="/assets/images/icons/Universal-Timer/icon.png" type="image/png">
 </head>
 <body>
-    <!--导航栏-->
-    <nav id="navbar" class="navbar">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar" aria-label="主导航">
         <div class="container">
-            <div class="logo">
-                <span>龙ger_longer</span>
-            </div>
-            <p class="path">
-                <a href="/" class="link">首页</a>
-                /
-                <a href="/products" class="link">产品</a>
-                /
-                <a href="#" class="link">万能倒计时</a>
+            <a class="logo" href="/">龙ger_longer</a>
+            <p class="path" aria-label="面包屑">
+                <a href="/">首页</a>
+                <span aria-hidden="true">/</span>
+                <a href="/products/">产品</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">万能倒计时</span>
             </p>
             <ul>
                 <li><a class="btn soft" href="/">首页</a></li>
-                <li id="nav-products" class="nav-products"></li>
-                <li><a class="btn soft" href="#author">社交平台</a></li>
-                <li><a class="btn soft" id="theme-toggle" href="javascript:void(0)" title="切换主题">🌓</a></li>
+                <li><a class="btn soft" href="/products/">产品</a></li>
+                <li><a class="btn soft" href="#author">关于Me</a></li>
+                <li><button class="btn soft" id="theme-toggle" type="button" aria-label="切换主题"></button></li>
             </ul>
         </div>
     </nav>
 
+    <main id="main">
+
     <!--主页banner-->
-    <header id="top" class="banner left" style="background-color: black; background-image: url('/assets/images/backgrounds/Universal-Timer/background.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <header id="top" class="banner">
         <div class="container">
-            <img src="/assets/images/icons/Universal-Timer/icon.png" alt="Universal-Timer" class="product_img">
+            <img alt="万能倒计时图标" src="/assets/images/icons/Universal-Timer/icon.png" class="product_img">
             <h1>万能倒计时</h1>
             <p>开源·跨平台·可配置<br>您的时间，尽在掌控</p>
-            <a href="download" class="btn glass">前往下载</a>
+            <a href="download" class="btn">前往下载</a>
         </div>
     </header>
 
     <!--宣传视频-->
-    <section id="video" class="section light-bg">
+    <section id="video" class="section">
         <div class="container">
-            <h2><b>宣传视频</b></h2>
+            <h2>宣传视频</h2>
             <div class="embed-wrapper ratio-16-9 large">
-                <video id="video" class="embed-content" controls autoplay loop muted>
+                <video id="video" class="embed-content" controls preload="metadata" loop muted>
                     <source src="/assets/videos/Universal-Timer/promo.webm" type="video/webm"/>
                     您的浏览器不支持 HTML5 video 标签，无法播放视频。
                 </video>
@@ -79,63 +80,62 @@
     </section>
 
     <!--主要功能-->
-    <section id="main_functions" class="section light-bg">
+    <section id="main_functions" class="section">
         <div class="container">
-            <h2><b>主要功能</b></h2>
+            <h2>主要功能</h2>
             <div class="product-intros area-intros">
                 <div class="product-introarea">
                     <div class="product-introarea-text">
                         <h3>灵动悬浮条</h3>
                         <p>显示于屏幕上方，可调整方位和层级，<b><u>剩余时间一目了然</u></b>。</p>
                     </div>
-                    <img src="/assets/images/screenshots/Universal-Timer/floatingbar.webp" class="intro_img">
+                    <img loading="lazy" decoding="async" alt="万能倒计时灵动悬浮条" src="/assets/images/screenshots/Universal-Timer/floatingbar.webp" class="intro_img">
                 </div>
                 <div class="product-introarea">
                     <div class="product-introarea-text">
                         <h3>丰富的自定义</h3>
                         <p>显示文字、目标时间、全屏提醒、提醒音、方块闪烁次数、悬浮条层级、位置、高度、圆角等<b>都可以自定义</b>，<b><u>各种想法一应俱全</u></b>。</p>
                     </div>
-                    <img src="/assets/images/screenshots/Universal-Timer/settings.webp" class="intro_img">
+                    <img loading="lazy" decoding="async" alt="万能倒计时设置界面" src="/assets/images/screenshots/Universal-Timer/settings.webp" class="intro_img">
                 </div>
                 <div class="product-introarea">
                     <div class="product-introarea-text">
                         <h3>醒目的全屏提醒</h3>
                         <p>可自定义是否播报全屏提醒，并是否播放提醒音等，并在每天的特定时间提醒，<b><u>时刻提醒您的重要事件</u></b>。</p>
                     </div>
-                    <img src="/assets/images/screenshots/Universal-Timer/fullscreen-reminder.webp" class="intro_img">
+                    <img loading="lazy" decoding="async" alt="万能倒计时全屏提醒效果" src="/assets/images/screenshots/Universal-Timer/fullscreen-reminder.webp" class="intro_img">
                 </div>
                 <div class="product-introarea">
                     <div class="product-introarea-text">
                         <h3>自由的提醒设置</h3>
                         <p>可自定义是否播报全屏提醒、剩余天数播放提醒音、方块闪烁次数等，<b><u>更加有效的提醒您</u></b>。</p>
                     </div>
-                    <img src="/assets/images/screenshots/Universal-Timer/settings-fullscreen-reminder.webp" class="intro_img">
+                    <img loading="lazy" decoding="async" alt="万能倒计时全屏提醒设置界面" src="/assets/images/screenshots/Universal-Timer/settings-fullscreen-reminder.webp" class="intro_img">
                 </div>
             </div>
         </div>
     </section>
 
     <!--B站视频-->
-    <section id="bilibili_video" class="section light-bg">
+    <section id="bilibili_video" class="section">
         <div class="container">
-            <h2><b>B站视频</b></h2>
+            <h2>B站视频</h2>
             <div class="embed-wrapper ratio-16-9">
-                <iframe src="https://player.bilibili.com/player.html?bvid=BV1RDvAzBEge" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" class="embed-content"></iframe>
+                <iframe src="https://player.bilibili.com/player.html?bvid=BV1RDvAzBEge" title="哔哩哔哩视频播放器" loading="lazy" allowfullscreen class="embed-content"></iframe>
             </div>
         </div>
     </section>
 
     <!--制作者-->
-    <section id="author" class="section light-bg">
+    <section id="author" class="section">
         <div class="container">
-            <h2><b>制作者</b></h2>
+            <h2>制作者</h2>
             <div class="profile">
-                <img src="/assets/images/avatars/龙ger_longer.webp" alt="Profile Picture" class="profile_img">
+                <img alt="龙ger_longer 的头像" src="/assets/images/avatars/龙ger_longer.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>龙ger_longer：B站科技区整活UP主 | GitHub贡献者 | 万能倒计时制作者</p>
                     <p>简介：QQ交流群：975059383，目前粉丝量可以私信必回，更新完全随缘，记得三连！[doge]</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/3493110082439389" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
@@ -147,14 +147,12 @@
                     </div>
                 </div>
             </div>
-            <br><br>
             <div class="profile">
-                <img src="/assets/images/avatars/new_pointer.webp" alt="Profile Picture" class="profile_img">
+                <img alt="new_pointer 的头像" src="/assets/images/avatars/new_pointer.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>new_pointer：B站UP主 | GitHub贡献者 | 曾为万能倒计时进行过开发 | 为万能倒计时宣传图和宣传片素材提供渲染</p>
                     <p>简介：容我简单喵两句…</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/3546697663776924" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
@@ -162,14 +160,12 @@
                     </div>
                 </div>
             </div>
-            <br><br>
             <div class="profile">
-                <img src="/assets/images/avatars/Windows11-New.webp" alt="Profile Picture" class="profile_img">
+                <img alt="Windows11-New 的头像" src="/assets/images/avatars/Windows11-New.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>Windows11-New：B站UP主 | GitHub贡献者 | 万能倒计时最初构想者和提供建议者<br>（除了最初构想和提供建议其它啥也没干）</p>
                     <p>简介：更新的话...可能很久才行 (因为电脑被拿走了T_T) 至于MinecraftOS...已经在搞啦！暑假正式上线！ 国货之光，我们一起努力！</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/1076425555" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
@@ -180,19 +176,14 @@
         </div>
     </section>
     
-    <!--前往下载-->
-    <section class="section light-bg" style="text-align: center;">
-        <a href="download" class="btn">前往下载</a>
-    </section>
-
     <!--推荐内容-->
     <section id="ad"></section>
+    </main>
 
     <!--页脚-->
-    <footer id="footer"></footer>
+    <footer id="footer" class="site-footer"></footer>
 
     <script src="/js/script.js"></script>
-    <script src="/js/nav-products.js"></script>
     <script src="/js/ad.js"></script>
     <script src="/js/footer.js"></script>
 </body>

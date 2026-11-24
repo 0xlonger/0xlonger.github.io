@@ -28,248 +28,175 @@
       ]
     }
     </script>
+    <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="icon" href="/assets/images/icons/MaliciousOS/icon.png" type="image/png">
 </head>
 <body>
-    <!--导航栏-->
-    <nav id="navbar" class="navbar">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar" aria-label="主导航">
         <div class="container">
-            <div class="logo">
-                <span>龙ger_longer</span>
-            </div>
-            <p class="path">
-                <a href="/" class="link">首页</a>
-                /
-                <a href="/products" class="link">产品</a>
-                /
-                <a href="../" class="link">MaliciousOS</a>
-                /
-                <a href="#" class="link">下载</a>
+            <a class="logo" href="/">龙ger_longer</a>
+            <p class="path" aria-label="面包屑">
+                <a href="/">首页</a>
+                <span aria-hidden="true">/</span>
+                <a href="/products/">产品</a>
+                <span aria-hidden="true">/</span>
+                <a href="../">MaliciousOS</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">下载</span>
             </p>
             <ul>
                 <li><a class="btn soft" href="/">首页</a></li>
-                <li id="nav-products" class="nav-products"></li>
-                <li><a class="btn soft" href="#author">社交平台</a></li>
-                <li><a class="btn soft" id="theme-toggle" href="javascript:void(0)" title="切换主题">🌓</a></li>
-            </ul>
-        </div>
-        <div id="author-button-container" class="container">
-            <ul style="margin: auto;">
-                <li><button id="longer_SYSTEM_btn" class="btn soft" data-author="龙ger_longer" aria-selected="true">龙ger_longer 系统</button></li>
-                <li><button id="WinSxS-NT_SYSTEM_btn" class="btn soft" data-author="WinSxS-NT">WinSxS-NT 系统</button></li>
-                <li><button id="_360_SYSTEM_btn" class="btn soft" data-author="360度无死角滑稽君">360度无死角滑稽君 系统</button></li>
-                <li><button id="mougou666_SYSTEM_btn" class="btn soft" data-author="mougou666">mougou666 系统</button></li>
-                <li><button id="HandaiGird_SYSTEM_btn" class="btn soft" data-author="寒带gird">寒带gird 系统</button></li>
-                <li><button id="Chengzhi_SYSTEM_btn" class="btn soft" data-author="乗芷">乗芷 系统</button></li>
+                <li><a class="btn soft" href="/products/">产品</a></li>
+                <li><a class="btn soft" href="#author">关于Me</a></li>
+                <li><button class="btn soft" id="theme-toggle" type="button" aria-label="切换主题"></button></li>
             </ul>
         </div>
     </nav>
 
-    <!--主页banner-->
-    <header id="top" class="banner" style="background: url(/assets/images/backgrounds/MaliciousOS/deploying-4percent.webp); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; overflow-x: scroll; border-radius: 0; padding-top: 15%;">
-        <div class="container system-panel" data-author="龙ger_longer">
-            <img src="/assets/images/icons/MaliciousOS/icon-lgr.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 7</b></h1>
-            <p>（龙ger_longer 制作）</p>
-            <a href="https://www.123912.com/s/oNPGTd-UA7P3" target="_blank" class="btn glass">123网盘(ISO和WIM文件)</a>
-            <br><br>
-            <a href="https://share.feijipan.com/s/HRNwXWsk" target="_blank" class="btn glass">小飞机网盘(ISO和WIM文件)<br>(WIM, ISO->ZIP 2个分卷)</a>
-            <br><br>
-            <a href="https://realpan.iamexrfy.top/s/X0FA" target="_blank" class="btn glass">ExRFy云盘(ISO和WIM文件)<br>(感谢ExRFy提供的云盘存储服务)</a>
-        </div>
+    <main id="main">
+        <header class="page-head">
+            <div class="container">
+                <p class="eyebrow">Download / 下载</p>
+                <h1>下载 MaliciousOS</h1>
+                <p class="lead">按制作者筛选版本。文件较大，均通过网盘分享，下载前请确认文件名。</p>
+            </div>
+        </header>
 
-        <div class="container system-panel" data-author="龙ger_longer">
-            <img src="/assets/images/icons/MaliciousOS/icon-lgr.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 10</b></h1>
-            <p>（龙ger_longer 制作）</p>
-            <a href="https://pan.huang1111.cn/s/YLol5hA" target="_blank" class="btn glass">Huang1111网盘(ISO文件)</a>
-            <br><br>
-            <a href="https://share.feijipan.com/s/HRNwXWsk" target="_blank" class="btn glass">小飞机网盘(ISO和WIM文件)<br>(ISO->ZIP 2个分卷)</a>
-            <br><br>
-            <a href="https://www.123912.com/s/oNPGTd-UA7P3" target="_blank" class="btn glass">123网盘(ISO和WIM文件)</a>
-            <br><br>
-            <a href="https://realpan.iamexrfy.top/s/X0FA" target="_blank" class="btn glass">ExRFy云盘(ISO和WIM文件)<br>(感谢ExRFy提供的云盘存储服务)</a>
-        </div>
+        <section class="section" aria-labelledby="download-list">
+            <div class="container">
+                <h2 id="download-list">选择版本</h2>
+                <!-- 官方直链下载：暂无 -->
+                <!--div class="product-intros">
+                    <a href="https://dl.example.com/maliciousos/latest" title="点击前往官方下载" class="product-intro official" target="_blank" rel="noopener">
+                        <h3>官方下载</h3>
+                        <ul>
+                            <li>官方直链，推荐优先使用。</li>
+                            <li>如无法访问，请从下方网盘渠道选择版本。</li>
+                        </ul>
+                    </a>
+                </div-->
+                <div class="system-tabs" id="author-button-container" role="group" aria-label="按制作者筛选">
+                    <button type="button" class="btn" data-author="龙ger_longer" aria-pressed="true">龙ger_longer</button>
+                    <button type="button" class="btn" data-author="WinSxS-NT" aria-pressed="false">WinSxS-NT</button>
+                    <button type="button" class="btn" data-author="360度无死角滑稽君" aria-pressed="false">360度无死角滑稽君</button>
+                    <button type="button" class="btn" data-author="mougou666" aria-pressed="false">mougou666</button>
+                    <button type="button" class="btn" data-author="寒带gird" aria-pressed="false">寒带gird</button>
+                    <button type="button" class="btn" data-author="乗芷" aria-pressed="false">乗芷</button>
+                </div>
 
-        <div class="container system-panel" data-author="龙ger_longer">
-            <img src="/assets/images/icons/MaliciousOS/icon-lgr.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 11</b></h1>
-            <p>（龙ger_longer 制作）</p>
-            <a href="https://www.123912.com/s/oNPGTd-UA7P3" target="_blank" class="btn glass">123网盘(ISO和WIM文件)</a>
-            <br><br>
-            <a href="https://share.feijipan.com/s/HRNwXWsk" target="_blank" class="btn glass">小飞机网盘(ISO和WIM文件)<br>(WIM, ISO->ZIP 2个分卷)</a>
-            <br><br>
-            <a href="https://lgr.lanzoue.com/b00uzcgh9g" target="_blank" class="btn glass">蓝奏云盘(ISO文件，附带快速重命名工具)<br>(ISO->ZIP 199个分卷)<br>(提取码: long)</a>
-            <br><br>
-            <a href="https://realpan.iamexrfy.top/s/X0FA" target="_blank" class="btn glass">ExRFy云盘(ISO和WIM文件)<br>(感谢ExRFy提供的云盘存储服务)</a>
-        </div>
-
-        <div class="container system-panel hidden" data-author="WinSxS-NT">
-            <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 8.1</b></h1>
-            <p>（WinSxS-NT 制作）</p>
-            <a href="https://pan.huang1111.cn/s/75PEBHg" target="_blank" class="btn glass">Huang1111网盘(WIM文件)</a>
-            <br><br>
-            <a href="https://r4.sgwbox.com/fileshare/?tcid=n3686A122806D5&code=aYObsOfswtlJBmh91V_xmQA3vTLArGmNladTLnBGtgXmABkN&cmd=list" target="_blank" class="btn glass">拾光坞云盘(WIM文件)<br>(提取码5836)</a>
-        </div>
-
-        <div class="container system-panel hidden" data-author="WinSxS-NT">
-            <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 10</b></h1>
-            <p>（WinSxS-NT 制作）</p>
-            <a href="https://r4.sgwbox.com/fileshare/?tcid=n3686A122806D5&code=aYObsOfswtlJBmh91V_xmQA3vTLArGmNladTLnBGtgXmABkN&cmd=list" target="_blank" class="btn glass">拾光坞云盘(WIM文件)<br>(提取码5836)</a>
-        </div>
-
-        <div class="container system-panel hidden" data-author="360度无死角滑稽君">
-            <img src="/assets/images/icons/MaliciousOS/icon-360度无死角滑稽君.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 7</b></h1>
-            <p>（360度无死角滑稽君 制作）</p>
-            <a href="https://www.123684.com/s/kIMQjv-1ErX" target="_blank" class="btn glass">123云盘(WIM文件)</a>
-        </div>
-
-        <div class="container system-panel hidden" data-author="360度无死角滑稽君">
-            <img src="/assets/images/icons/MaliciousOS/icon-360度无死角滑稽君.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 11</b></h1>
-            <p>（360度无死角滑稽君 制作）</p>
-            <a href="https://pan.huang1111.cn/s/6ePMzSN" target="_blank" class="btn glass">Huang1111网盘(WIM文件)</a>
-        </div>
-
-        <div class="container system-panel hidden" data-author="mougou666">
-            <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS XP</b></h1>
-            <p>（mougou666 制作）</p>
-            <a href="https://www.123865.com/s/5HCfTd-SGiLH" target="_blank" class="btn glass">123云盘(Ghost文件)</a>
-        </div>
-
-        <div class="container system-panel hidden" data-author="寒带gird">
-            <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 12</b></h1>
-            <p>（寒带gird 制作）</p>
-            <a href="https://www.123684.com/s/5HIajv-MZi4H" target="_blank" class="btn glass">123云盘(ESD文件)<br>(提取码: u1vA)</a>
-        </div>
+                <div class="system-grid">
+                    <div class="system-panel" data-author="龙ger_longer">
+                        <img src="/assets/images/icons/MaliciousOS/icon-lgr.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 7</h2>
+                        <p>龙ger_longer 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://www.123912.com/s/oNPGTd-UA7P3" target="_blank">123 网盘 · ISO / WIM</a>
+                            <a class="btn outline" href="https://share.feijipan.com/s/HRNwXWsk" target="_blank">小飞机网盘 · ISO / WIM（ZIP 分卷）</a>
+                            <a class="btn outline" href="https://realpan.iamexrfy.top/s/X0FA" target="_blank">ExRFy 云盘 · ISO / WIM</a>
+                        </div>
+                    </div>
         
-        <div class="container system-panel hidden" data-author="乗芷">
-            <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS 10 Dolby增强版</b></h1>
-            <p>（乗芷 制作）</p>
-            <a href="https://www.123684.com/s/kcFRjv-Bvbwd" target="_blank" class="btn glass">123云盘(WIM文件)</a>
-        </div>
-    </header>
-
-    <!--制作者-->
-    <section id="author" class="section light-bg">
-        <div class="container">
-            <h2><b>制作者</b></h2>
-            <div class="profile">
-                <img src="/assets/images/avatars/龙ger_longer.webp" alt="Profile Picture" class="profile_img">
-                <div class="bio">
-                    <b>
-                    <p>龙ger_longer：科技区整活UP主 | GitHub贡献者 | MaliciousOS主制作者</p>
-                    <p>简介：QQ交流群：975059383，目前粉丝量可以私信必回，更新完全随缘，记得三连！[doge]</p>
-                    </b>
-                    <!-- 社交媒体链接 -->
-                    <div class="social-links">
-                        <a href="https://space.bilibili.com/3493110082439389" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
-                        <a href="https://www.douyin.com/user/MS4wLjABAAAALLOTkiJC-CS7B7O2qETspuEiTEy9gg4DMLvd7dKxdIs" target="_blank" class="btn douyin">抖音</a>
-                        <a href="https://www.ixigua.com/home/308276834862408" target="_blank" class="btn xigua">西瓜视频</a>
-                        <a href="https://www.toutiao.com/c/user/token/MS4wLjABAAAAxkLNY3Z7gbYJdfK0zdDK7uKG-jKFtMxmFeBk_M_yl3w" target="_blank" class="btn toutiao">今日头条</a>
-                        <a href="https://www.kuaishou.com/profile/3x2kzmpqxkh9ngk" target="_blank" class="btn kuaishou">快手</a>
-                        <a href="https://github.com/0xlonger" target="_blank" class="btn github">GitHub个人主页</a>
+                    <div class="system-panel" data-author="龙ger_longer">
+                        <img src="/assets/images/icons/MaliciousOS/icon-lgr.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 10</h2>
+                        <p>龙ger_longer 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://pan.huang1111.cn/s/YLol5hA" target="_blank">Huang1111 网盘 · ISO</a>
+                            <a class="btn outline" href="https://share.feijipan.com/s/HRNwXWsk" target="_blank">小飞机网盘 · ISO / WIM（ZIP 分卷）</a>
+                            <a class="btn outline" href="https://www.123912.com/s/oNPGTd-UA7P3" target="_blank">123 网盘 · ISO / WIM</a>
+                            <a class="btn outline" href="https://realpan.iamexrfy.top/s/X0FA" target="_blank">ExRFy 云盘 · ISO / WIM</a>
+                        </div>
+                    </div>
+        
+                    <div class="system-panel" data-author="龙ger_longer">
+                        <img src="/assets/images/icons/MaliciousOS/icon-lgr.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 11</h2>
+                        <p>龙ger_longer 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://www.123912.com/s/oNPGTd-UA7P3" target="_blank">123 网盘 · ISO / WIM</a>
+                            <a class="btn outline" href="https://share.feijipan.com/s/HRNwXWsk" target="_blank">小飞机网盘 · ISO / WIM（ZIP 分卷）</a>
+                            <a class="btn outline" href="https://lgr.lanzoue.com/b00uzcgh9g" target="_blank">蓝奏云 · ISO（199 个分卷，提取码 long）</a>
+                            <a class="btn outline" href="https://realpan.iamexrfy.top/s/X0FA" target="_blank">ExRFy 云盘 · ISO / WIM</a>
+                        </div>
+                    </div>
+        
+                    <div class="system-panel hidden" data-author="WinSxS-NT">
+                        <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 8.1</h2>
+                        <p>WinSxS-NT 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://pan.huang1111.cn/s/75PEBHg" target="_blank">Huang1111 网盘 · WIM</a>
+                            <a class="btn outline" href="https://r4.sgwbox.com/fileshare/?tcid=n3686A122806D5&code=aYObsOfswtlJBmh91V_xmQA3vTLArGmNladTLnBGtgXmABkN&cmd=list" target="_blank">拾光坞云盘 · WIM（提取码 5836）</a>
+                        </div>
+                    </div>
+        
+                    <div class="system-panel hidden" data-author="WinSxS-NT">
+                        <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 10</h2>
+                        <p>WinSxS-NT 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://r4.sgwbox.com/fileshare/?tcid=n3686A122806D5&code=aYObsOfswtlJBmh91V_xmQA3vTLArGmNladTLnBGtgXmABkN&cmd=list" target="_blank">拾光坞云盘 · WIM（提取码 5836）</a>
+                        </div>
+                    </div>
+        
+                    <div class="system-panel hidden" data-author="360度无死角滑稽君">
+                        <img src="/assets/images/icons/MaliciousOS/icon-360度无死角滑稽君.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 7</h2>
+                        <p>360度无死角滑稽君 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://www.123684.com/s/kIMQjv-1ErX" target="_blank">123 云盘 · WIM</a>
+                        </div>
+                    </div>
+        
+                    <div class="system-panel hidden" data-author="360度无死角滑稽君">
+                        <img src="/assets/images/icons/MaliciousOS/icon-360度无死角滑稽君.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 11</h2>
+                        <p>360度无死角滑稽君 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://pan.huang1111.cn/s/6ePMzSN" target="_blank">Huang1111 网盘 · WIM</a>
+                        </div>
+                    </div>
+        
+                    <div class="system-panel hidden" data-author="mougou666">
+                        <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS XP</h2>
+                        <p>mougou666 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://www.123865.com/s/5HCfTd-SGiLH" target="_blank">123 云盘 · Ghost</a>
+                        </div>
+                    </div>
+        
+                    <div class="system-panel hidden" data-author="寒带gird">
+                        <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 12</h2>
+                        <p>寒带gird 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://www.123684.com/s/5HIajv-MZi4H" target="_blank">123 云盘 · ESD（提取码 u1vA）</a>
+                        </div>
+                    </div>
+        
+                    <div class="system-panel hidden" data-author="乗芷">
+                        <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS 图标" class="product_img" width="52" height="52" loading="lazy" decoding="async">
+                        <h2>MaliciousOS 10 Dolby 增强版</h2>
+                        <p>乗芷 制作</p>
+                        <div class="system-links">
+                            <a class="btn outline" href="https://www.123684.com/s/kcFRjv-Bvbwd" target="_blank">123 云盘 · WIM</a>
+                        </div>
                     </div>
                 </div>
             </div>
-            <br><br>
-            <div class="profile">
-                <img src="/assets/images/avatars/WinSxS-NT.webp" alt="Profile Picture" class="profile_img">
-                <div class="bio">
-                    <b>
-                    <p>WinSxS-NT：MaliciousOS制作与贡献者之一</p>
-                    <p>简介：科技區furry，暫無設定</p>
-                    </b>
-                    <!-- 社交媒体链接 -->
-                    <div class="social-links">
-                        <a href="https://space.bilibili.com/3546829882919564" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
-                    </div>
-                </div>
-            </div>
-            <br><br>
-            <div class="profile">
-                <img src="/assets/images/avatars/360度无死角滑稽君.webp" alt="Profile Picture" class="profile_img">
-                <div class="bio">
-                    <b>
-                    <p>360度无死角滑稽君：MaliciousOS制作与贡献者之一</p>
-                    <p>简介：只是一个平平无奇的浏览器和滑稽君，虽然夹带360（</p>
-                    </b>
-                    <!-- 社交媒体链接 -->
-                    <div class="social-links">
-                        <a href="https://space.bilibili.com/3494366037412538" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
-                    </div>
-                </div>
-            </div>
-            <br><br>
-            <div class="profile">
-                <img src="/assets/images/avatars/mougou666.webp" alt="Profile Picture" class="profile_img">
-                <div class="bio">
-                    <b>
-                    <p>mougou666：MaliciousOS制作与贡献者之一</p>
-                    <p>简介：这个人竟然有填简介哼哼哼啊啊啊啊啊啊！</p>
-                    </b>
-                    <!-- 社交媒体链接 -->
-                    <div class="social-links">
-                        <a href="https://space.bilibili.com/1290200155" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
-                    </div>
-                </div>
-            </div>
-            <br><br>
-            <div class="profile">
-                <img src="/assets/images/avatars/寒带gird.webp" alt="Profile Picture" class="profile_img">
-                <div class="bio">
-                    <b>
-                    <p>寒带gird：MaliciousOS制作与贡献者之一</p>
-                    <p>简介：大家好，我是寒带gird（原名变魔术的寒带巨人）</p>
-                    </b>
-                    <!-- 社交媒体链接 -->
-                    <div class="social-links">
-                        <a href="https://space.bilibili.com/520067255" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
-                    </div>
-                </div>
-            </div>
-            <br><br>
-            <div class="profile">
-                <img src="/assets/images/avatars/乗芷.webp" alt="Profile Picture" class="profile_img">
-                <div class="bio">
-                    <b>
-                    <p>乗芷：MaliciousOS制作与贡献者之一</p>
-                    <p>简介：点击输入文本</p>
-                    </b>
-                    <!-- 社交媒体链接 -->
-                    <div class="social-links">
-                        <a href="https://space.bilibili.com/3546768318925461" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!--前往下载-->
-    <section class="banner" style="background: url(/assets/images/backgrounds/MaliciousOS/deploying-97percent.webp); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;">
-        <div class="container">
-            <img src="/assets/images/icons/MaliciousOS/icon.png" alt="MaliciousOS_icon.png" class="product_img">
-            <h1><b>MaliciousOS</b></h1>
-            <p><b>您的嚎朋友值得拥有👍</b></p>
-            <a href="#top" class="btn">前往下载</a>
-        </div>
-    </section>
+        </section>
 
     <!--推荐内容-->
     <section id="ad"></section>
+    </main>
 
     <!--页脚-->
-    <footer id="footer"></footer>
+    <footer id="footer" class="site-footer"></footer>
 
     <script src="/js/script.js"></script>
-    <script src="/js/nav-products.js"></script>
     <script src="/js/ad.js"></script>
     <script src="/js/footer.js"></script>
     <script src="script.js"></script>

@@ -29,77 +29,77 @@
       ]
     }
     </script>
+    <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="icon" href="/assets/images/icons/QuickMAGA/icon.png" type="image/png">
 </head>
 <body>
-    <!--导航栏-->
-    <nav id="navbar" class="navbar">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar" aria-label="主导航">
         <div class="container">
-            <div class="logo">
-                <span>龙ger_longer</span>
-            </div>
-            <p class="path">
-                <a href="/" class="link">首页</a>
-                /
-                <a href="/products" class="link">产品</a>
-                /
-                <a href="#" class="link">一键MAGA</a>
+            <a class="logo" href="/">龙ger_longer</a>
+            <p class="path" aria-label="面包屑">
+                <a href="/">首页</a>
+                <span aria-hidden="true">/</span>
+                <a href="/products/">产品</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">一键MAGA</span>
             </p>
             <ul>
                 <li><a class="btn soft" href="/">首页</a></li>
-                <li id="nav-products" class="nav-products"></li>
-                <li><a class="btn soft" href="#author">社交平台</a></li>
-                <li><a class="btn soft" id="theme-toggle" href="javascript:void(0)" title="切换主题">🌓</a></li>
+                <li><a class="btn soft" href="/products/">产品</a></li>
+                <li><a class="btn soft" href="#author">关于Me</a></li>
+                <li><button class="btn soft" id="theme-toggle" type="button" aria-label="切换主题"></button></li>
             </ul>
         </div>
     </nav>
 
+    <main id="main">
+
     <!--主页banner-->
-    <header id="top" class="banner" style="background: url(/assets/images/backgrounds/QuickMAGA/us.webp); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;">
+    <header id="top" class="banner">
         <div class="container">
-            <img src="/assets/images/icons/QuickMAGA/icon.png" alt="icon" class="product_img" style="border-radius: 25px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);">
-            <h1><b>一键MAGA</b></h1>
+            <img alt="一键MAGA 图标" src="/assets/images/icons/QuickMAGA/icon.png" class="product_img">
+            <h1>一键MAGA</h1>
             <p><b>一键感受 MAGA 们对 Donald J. Trump 的热情！</b></p>
             <p><i>本软件仅供娱乐，不代表制作者任何立场。<br>本软件制作者完全支持社会主义，坚持中国共产党的领导。</i></p>
-            <a href="download" class="btn glass">前往下载</a>
+            <a href="download" class="btn">前往下载</a>
         </div>
     </header>
 
     <!--详情-->
-    <section id="details" class="section light-bg">
+    <section id="details" class="section">
         <div class="container">
-            <h2><b>介绍</b></h2>
+            <h2>介绍</h2>
             <div class="product-intros area-intros">
                 <div class="product-introarea">
                     <div class="product-introarea-text">
                         <p>点击即可聆听</p>
-                        <h3><b>Make America Great Again!</b></h3>
+                        <h3>Make America Great Again!</h3>
                     </div>
-                    <img src="/assets/images/backgrounds/QuickMAGA/us.webp" alt="pic" class="intro_img">
+                    <img loading="lazy" decoding="async" alt="一键MAGA 全屏效果" src="/assets/images/backgrounds/QuickMAGA/us.webp" class="intro_img">
                 </div>
                 <div class="product-introarea">
                     <div class="product-introarea-text">
                         <p>让你的电脑成为</p>
                         <h3>西方最耀眼的太阳</h3>
                     </div>
-                    <img src="/assets/images/screenshots/QuickMAGA/screen.webp" alt="pic" class="intro_img">
+                    <img loading="lazy" decoding="async" alt="一键MAGA 桌面效果" src="/assets/images/screenshots/QuickMAGA/screen.webp" class="intro_img">
                 </div>
             </div>
         </div>
     </section>
 
     <!--制作者-->
-    <section id="author" class="section light-bg">
+    <section id="author" class="section">
         <div class="container">
-            <h2><b>制作者</b></h2>
+            <h2>制作者</h2>
             <div class="profile">
-                <img src="/assets/images/avatars/龙ger_longer.webp" alt="Profile Picture" class="profile_img">
+                <img alt="龙ger_longer 的头像" src="/assets/images/avatars/龙ger_longer.webp" class="profile_img">
                 <div class="bio">
-                    <b>
                     <p>龙ger_longer：B站科技区整活UP主 | GitHub贡献者 | 一键MAGA制作者</p>
                     <p>简介：QQ交流群：975059383，目前粉丝量可以私信必回，更新完全随缘，记得三连！[doge]</p>
-                    </b>
+                    
                     <!-- 社交媒体链接 -->
                     <div class="social-links">
                         <a href="https://space.bilibili.com/3493110082439389" target="_blank" class="btn bilibili">哔哩哔哩空间</a>
@@ -114,27 +114,15 @@
         </div>
     </section>
 
-    <!--前往下载-->
-    <section class="banner" style="background: url(/assets/images/backgrounds/QuickMAGA/us.webp); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;">
-        <div class="container">
-            <img src="/assets/images/icons/QuickMAGA/icon.png" alt="icon" class="product_img" style="border-radius: 25px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);">
-            <h1><b>一键恩情</b></h1>
-            <p><b>一键感受 MAGA 们对 Donald J. Trump 的热情！</b></p>
-            <p><i>本软件仅供娱乐，不代表制作者任何立场。<br>本软件制作者完全支持社会主义，坚持中国共产党的领导。</i></p>
-            <a href="download" class="btn glass">前往下载</a>
-        </div>
-    </section>
-
     <!--推荐内容-->
     <section id="ad"></section>
+    </main>
 
     <!--页脚-->
-    <footer id="footer"></footer>
+    <footer id="footer" class="site-footer"></footer>
 
     <script src="/js/script.js"></script>
-    <script src="/js/nav-products.js"></script>
     <script src="/js/ad.js"></script>
     <script src="/js/footer.js"></script>
 </body>
-</head>
 </html>
