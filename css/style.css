@@ -693,7 +693,7 @@ body.nav-open {
 }
 
 /* 首页首屏：图片、渐变遮罩、点阵、内容依次分层。
-   图片层单独做半速视差（位移由 js/script.js 写入 --hero-shift），
+   图片层用普通固定背景（background-attachment: fixed），
    遮罩仍与容器同步静止，文字可读性和与下方内容的衔接保持原样 */
 .home-hero {
     display: flex;
@@ -718,9 +718,8 @@ body.nav-open {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    /* 容器随页面向上滚多少，图片就向下补回一半：净位移恰好为滚动距离的一半 */
-    transform: translate3d(0, var(--hero-shift, 0px), 0);
-    will-change: transform;
+    /* 普通固定背景：相对视口静止 */
+    background-attachment: fixed;
 }
 .hero-shade {
     position: absolute;
@@ -2557,10 +2556,9 @@ body.nav-open {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-    /* 尊重系统「减少动态效果」：背景图不再做视差，随容器正常滚动 */
+    /* 尊重系统「减少动态效果」：背景图随容器正常滚动，不做固定视差 */
     .hero-bg {
-        transform: none !important;
-        will-change: auto;
+        background-attachment: scroll !important;
     }
 }
 

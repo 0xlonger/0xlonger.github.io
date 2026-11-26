@@ -208,46 +208,6 @@
         }
     }
 
-    /* ---------------- 首屏背景半速视差 ---------------- */
-
-    function setupHeroParallax() {
-        var hero = document.querySelector('.home-hero');
-        var bg = hero ? hero.querySelector('.hero-bg') : null;
-        if (!bg) return;
-
-        var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var ticking = false;
-
-        var sync = function () {
-            ticking = false;
-            if (reduceQuery.matches) {
-                bg.style.setProperty('--hero-shift', '0px');
-                return;
-            }
-            var rect = hero.getBoundingClientRect();
-            // 首屏顶部越过视口顶部的距离，图片向下补一半，
-            // 叠加容器自身的上移后，图片相对视口只滚动 0.5 倍距离
-            var passed = Math.max(0, Math.min(-rect.top, rect.height));
-            bg.style.setProperty('--hero-shift', (passed / 2).toFixed(2) + 'px');
-        };
-
-        var requestSync = function () {
-            if (ticking) return;
-            ticking = true;
-            window.requestAnimationFrame(sync);
-        };
-
-        sync();
-        window.addEventListener('scroll', requestSync, { passive: true });
-        window.addEventListener('resize', requestSync, { passive: true });
-        window.addEventListener('load', requestSync);
-        if (reduceQuery.addEventListener) {
-            reduceQuery.addEventListener('change', requestSync);
-        } else if (reduceQuery.addListener) {
-            reduceQuery.addListener(requestSync);
-        }
-    }
-
     /* ---------------- 其他 ---------------- */
 
     function setupSkipLink() {
@@ -282,7 +242,6 @@
     function init() {
         setupTheme();
         setupHeader();
-        setupHeroParallax();
         setupSkipLink();
         setupExternalLinks();
         setupPlaceholderLinks();
