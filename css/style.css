@@ -362,7 +362,7 @@ main:focus {
     width: 100%;
     max-width: 1200px;
     height: var(--header-h);
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
     border: 1px solid var(--line);
     border-radius: var(--r-full);
     box-shadow: none;
@@ -372,6 +372,16 @@ main:focus {
         background-color var(--dur-slow) var(--ease-out),
         border-color var(--dur-slow) var(--ease-out),
         box-shadow var(--dur-slow) var(--ease-out);
+}
+/* 仅在支持且条件允许时，才启用模糊 */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .navbar.is-scrolled {
+      background-color: color-mix(in srgb, var(--surface) 65%, transparent);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+  }
 }
 .navbar:not(.is-scrolled) {
     background: transparent;
