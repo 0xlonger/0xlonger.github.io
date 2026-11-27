@@ -709,6 +709,9 @@ body.nav-open {
     display: flex;
     align-items: center;
     justify-content: flex-start;
+    /* 首屏至少占满一屏；dvh 让移动端在地址栏展开时仍完整显示 */
+    min-height: 100vh;
+    min-height: 100dvh;
     padding: calc(var(--header-h) + var(--s-7)) 0 var(--s-8);
     background: none;
 }
@@ -735,12 +738,14 @@ body.nav-open {
     position: absolute;
     inset: 0;
     z-index: -2;
+    /* 水平遮罩单独抽成变量：桌面文字靠左需左强右弱，窄屏文字居中需左右对称 */
+    --hero-shade-x: linear-gradient(90deg,
+        color-mix(in srgb, var(--bg) 68%, transparent),
+        color-mix(in srgb, var(--bg) 22%, transparent));
     /* 遮罩整体调淡：左右方向的压暗大幅减弱，让背景图清晰透出来；
        底部淡出保持原有强度，保证与下方内容自然衔接 */
     background-image:
-        linear-gradient(90deg,
-            color-mix(in srgb, var(--bg) 68%, transparent),
-            color-mix(in srgb, var(--bg) 22%, transparent)),
+        var(--hero-shade-x),
         linear-gradient(to top,
             color-mix(in srgb, var(--bg) 100%, transparent) 0%,
             color-mix(in srgb, var(--bg) 85%, transparent) 5%,
@@ -2327,21 +2332,41 @@ body.nav-open {
         font-size: var(--fs-md);
     }
     .home-hero {
+        justify-content: center;
         padding: calc(var(--header-h) + var(--s-7)) 0 var(--s-7);
+    }
+    /* 内容居中后水平遮罩改为左右对称，避免左暗右亮、文字半边发虚 */
+    .hero-shade {
+        --hero-shade-x: linear-gradient(90deg,
+            color-mix(in srgb, var(--bg) 62%, transparent),
+            color-mix(in srgb, var(--bg) 52%, transparent) 50%,
+            color-mix(in srgb, var(--bg) 62%, transparent));
     }
     .hero-grid {
         grid-template-columns: 1fr;
         gap: var(--s-6);
     }
+    .hero-main {
+        text-align: center;
+    }
     .home-hero .profile_img {
         width: 56px;
         height: 56px;
+    }
+    .hero-identity {
+        justify-content: center;
     }
     .hero-identity h1 {
         font-size: clamp(36px, 9vw, 44px);
     }
     .hero-lead {
+        margin-right: auto;
+        margin-left: auto;
         font-size: var(--fs-md);
+    }
+    .hero-actions,
+    .hero-stats {
+        justify-content: center;
     }
     .section-head {
         align-items: flex-start;
@@ -2543,7 +2568,7 @@ body.nav-open {
 @media (max-width: 350px) {
     .hero-identity {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         gap: var(--s-3);
     }
     .hero-identity h1 {
