@@ -738,19 +738,40 @@ body.nav-open {
     position: absolute;
     inset: 0;
     z-index: -2;
-    /* 水平遮罩单独抽成变量：桌面文字靠左需左强右弱，窄屏文字居中需左右对称 */
+    /* 水平遮罩单独抽成变量：桌面文字靠左需左强右弱，窄屏文字居中需对称 */
     --hero-shade-x: linear-gradient(90deg,
-        color-mix(in srgb, var(--bg) 68%, transparent),
-        color-mix(in srgb, var(--bg) 22%, transparent));
+        color-mix(in srgb, var(--bg) 68%, transparent) 0%,
+        transparent 60%);
     /* 遮罩整体调淡：左右方向的压暗大幅减弱，让背景图清晰透出来；
        底部淡出保持原有强度，保证与下方内容自然衔接 */
     background-image:
         var(--hero-shade-x),
+        /* 顶部渐变近似于函数 f(x)=1/8(20-x)² */
+        linear-gradient(to bottom,
+            color-mix(in srgb, var(--bg) 50%, transparent) 0%,
+            color-mix(in srgb, var(--bg) 40.5%, transparent) 2%,
+            color-mix(in srgb, var(--bg) 32%, transparent) 4%,
+            color-mix(in srgb, var(--bg) 24.5%, transparent) 6%,
+            color-mix(in srgb, var(--bg) 18%, transparent) 8%,
+            color-mix(in srgb, var(--bg) 12.5%, transparent) 10%,
+            color-mix(in srgb, var(--bg) 8%, transparent) 12%,
+            color-mix(in srgb, var(--bg) 4.5%, transparent) 14%,
+            color-mix(in srgb, var(--bg) 2%, transparent) 16%,
+            color-mix(in srgb, var(--bg) 0.5%, transparent) 18%,
+            transparent 20%),
+        /* 底部渐变近似于函数 f(x)=(10-x)² */
         linear-gradient(to top,
-            color-mix(in srgb, var(--bg) 100%, transparent) 0%,
-            color-mix(in srgb, var(--bg) 85%, transparent) 5%,
-            color-mix(in srgb, var(--bg) 15%, transparent) 20%,
-            transparent 25%);
+            var(--bg) 0%,
+            color-mix(in srgb, var(--bg) 81%, transparent) 1%,
+            color-mix(in srgb, var(--bg) 64%, transparent) 2%,
+            color-mix(in srgb, var(--bg) 49%, transparent) 3%,
+            color-mix(in srgb, var(--bg) 36%, transparent) 4%,
+            color-mix(in srgb, var(--bg) 25%, transparent) 5%,
+            color-mix(in srgb, var(--bg) 16%, transparent) 6%,
+            color-mix(in srgb, var(--bg) 9%, transparent) 7%,
+            color-mix(in srgb, var(--bg) 4%, transparent) 8%,
+            color-mix(in srgb, var(--bg) 1%, transparent) 9%,
+            transparent 10%);
     pointer-events: none;
 }
 .home-hero .container {
@@ -2335,12 +2356,11 @@ body.nav-open {
         justify-content: center;
         padding: calc(var(--header-h) + var(--s-7)) 0 var(--s-7);
     }
-    /* 内容居中后水平遮罩改为左右对称，避免左暗右亮、文字半边发虚 */
+    /* 内容居中后水平遮罩改为径向渐变 */
     .hero-shade {
-        --hero-shade-x: linear-gradient(90deg,
-            color-mix(in srgb, var(--bg) 62%, transparent),
-            color-mix(in srgb, var(--bg) 52%, transparent) 50%,
-            color-mix(in srgb, var(--bg) 62%, transparent));
+        --hero-shade-x: radial-gradient(circle,
+            color-mix(in srgb, var(--bg) 68%, transparent),
+            transparent);
     }
     .hero-grid {
         grid-template-columns: 1fr;
