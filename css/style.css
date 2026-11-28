@@ -6,21 +6,21 @@
 /* 字体：正文走系统 UI；Mono 只给代码、版本号和技术信息 */
 @font-face {
     font-family: 'JetBrains Mono';
-    src: url('/fonts/JetBrains%20Mono/JetBrainsMono-Regular.woff2') format('woff2');
+    src: url('/assets/fonts/JetBrains%20Mono/JetBrainsMono-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
     font-family: 'JetBrains Mono';
-    src: url('/fonts/JetBrains%20Mono/JetBrainsMono-Bold.woff2') format('woff2');
+    src: url('/assets/fonts/JetBrains%20Mono/JetBrainsMono-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
     font-family: 'Press Start 2P';
-    src: url('/fonts/Press%20Start%202P/PressStart2P-Regular.woff2') format('woff2');
+    src: url('/assets/fonts/Press%20Start%202P/PressStart2P-Regular.woff2') format('woff2');
     font-display: swap;
 }
 
