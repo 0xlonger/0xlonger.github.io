@@ -1,0 +1,651 @@
+{
+  "product": "Universal-Timer",
+  "name": "万能倒计时",
+  "defaultAuthor": "龙ger_longer",
+  "releases": [
+    {
+      "author": "龙ger_longer",
+      "version": "2.3.0",
+      "date": "2026-10-25",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "> **升级提示**：首次运行 2.3.0 后会生成 `floating_bar_hide_rules.json` 和 `themes/.builtin/`。`themes/.builtin/` 用于判断主题是否被用户修改过，请勿手动编辑。悬浮条的“鼠标点击穿透”默认开启，如需直接点击悬浮条，可在设置中心关闭。首次打开会出现引导页，设置中新增时间偏移等配置项。\n\n### 新增\n\n- 设置中心新增列表编辑功能：\n  - “全屏提醒设置”页新增“提醒时间”列表，可添加、删除和修改每天触发全屏提醒的时间，改动立即保存到 `reminder_time_list.txt` 并生效\n  - 新增“事件点设置”页，可添加、删除和修改事件点的时间、名称、提前秒数和闪烁次数；“预览”按钮可立即播放该事件点的倒数胶囊（从 5 秒开始）和事件点全屏提醒，改动立即保存到 `event_point_list.txt` 并生效\n  - 列表内容较多时可滚动；未获得焦点的输入框不响应滚轮，避免滚动列表时误改时间或数值\n\n- 悬浮条新增以下设置（参考 ClassIsland 2）：\n  - 鼠标移入时淡化（默认开启）：鼠标移入后 100 毫秒内降至 5% 不透明度，移开后恢复；开启点击穿透时通过定时查询鼠标位置实现，触摸同样适用\n  - 鼠标点击穿透（默认开启）：点击直接落到悬浮条下方的窗口\n  - 悬浮条不透明度（默认 100%）：统一调整悬浮条背景和文字的不透明度\n  - 悬浮条距顶边距离（默认 0 像素）：主题带阴影时，离开屏幕顶边后上方也能留出阴影位置\n\n- 新增悬浮条隐藏规则（“悬浮条设置 → 隐藏悬浮条”）：\n  - 基础模式（默认）：可设置“前台是最大化窗口时隐藏”“前台是全屏窗口时隐藏”，默认均不启用\n  - 高级模式：支持“规则集 → 规则组 → 规则”的层级，组间、组内均可选择“任一满足”或“全部满足”，支持反转、停用和复制规则组；规则集满足时隐藏悬浮条\n  - 规则类型包括前台窗口标题 / 类名 / 进程（完全相同或正则表达式）、前台窗口状态、时间段、星期、距目标时间剩余天数、总是为真 / 假\n  - 规则编辑窗口可实时显示规则满足状态和最近一个前台窗口的信息；规则集保存在 `floating_bar_hide_rules.json`\n  - 前台窗口读取：Windows 使用 Win32 API；Linux 使用 X11（libxcb，缺少时仍可正常编译，仅前台窗口相关规则不生效）\n  - 万能倒计时自己的窗口位于前台时，视为没有前台窗口\n\n- 首次运行引导（OnboardingWizard）：\n  - 欢迎页点“开始”后依次设置语言、主题、倒计时（目标时间和悬浮条文本）、定时全屏提醒和事件点，每一步都有“上一步 / 下一步”，最后一步是“完成”\n  - 换页时有色块从左往右扫过的动画；每一步修改的都是设置中心里的同一设置项，改了立即保存；主题和倒计时两步有悬浮条预览\n  - 走完引导、淡出后才显示顶部悬浮条；引导没走完就关掉，下次打开从头再走一遍；以前版本的配置文件没有这一项，算走完了，不会再出现引导\n  - 引导和设置中心一样留出任务栏的位置；新增主题区段 `OnboardingWizard`\n  - 设置中心的“语言”下拉框加上简体中文（之前是空的）\n\n- 总设置新增时间偏移（参考 ClassIsland 的时间偏移，用来对齐学校铃声）：\n  - 单位秒，精确到 0.001 秒；正数让提醒提前，负数推后；只影响事件点和定时全屏提醒，悬浮条上的倒计时不受影响\n  - 新增“每天自动调整时间偏移”：开启后每过一天，时间偏移自动加上设定的增量；启动时补上没开程序那几天的量，程序开着过了零点也会加；不管开没开，每天都记下已经算过，刚打开开关时不会把以前的天数算进去\n  - 默认主题的输入框样式加上 QDoubleSpinBox，用于输入小数时间偏移\n\n- 托盘菜单新增“隐藏悬浮条”：勾选后隐藏顶部悬浮条，再点一次显示；和设置里的“是否显示悬浮条”是同一个开关，两边同步，会保存，下次启动保持；事件点倒数胶囊和全屏提醒不受影响\n\n- 新增 Win11（吸附）主题：\n  - 悬浮条吸附在屏幕边上，贴着屏幕边的角是直角、贴边一侧不画描边；居中时贴顶边，在左上 / 右上时同时贴左边 / 右边；距顶边距离不是 0 时不贴顶边\n  - 悬浮条区段新增程序提供的变量：各个角的圆角半径和各侧描边样式（贴着屏幕边时为 0px / none），改位置和距顶边距离时重新应用\n\n### 修复\n\n- 修复主循环计时器触发时刻贴近整秒时，偶尔跳过某一秒或同一秒重复触发的问题：悬浮条秒数可能跳秒，设在被跳过那一秒的定时全屏提醒和事件点也不会弹出\n  - 主循环计时器改为单次触发，每次安排在下一个整 `update_interval` 刚过 50 毫秒时执行下一次更新\n\n- 修复倒数胶囊结束、进入事件点全屏提醒时胶囊会消失一下的问题：\n  - 全屏提醒先显示一帧全透明的窗口，等它画到屏幕上以后，再画出 0 时刻、关掉胶囊、开始播放，两个窗口在同一帧里交接\n  - 胶囊倒数到 0 后先不隐藏，由全屏提醒接手时关掉；万一没有全屏提醒接手，1 秒后自己关掉\n\n### 变更\n\n- 悬浮条显示时不再抢占焦点，避免按隐藏规则重新显示时打断正在使用的窗口，也避免影响前台窗口相关规则的判断\n- 设置中心改为只占屏幕可用区域（留出任务栏位置）；全屏提醒和欢迎界面仍铺满整个屏幕\n- 默认主题更新：\n  - 设置中心复选框未勾选时显示红色细边框方框，勾选时填充红色并显示白色对勾，不可用时显示为灰色\n  - 新增随字号缩放的 `@settings_checkbox_size` 变量\n  - 新增设置中心滚动条样式和 `HideRulesEditor` 区段样式\n- Win11 主题悬浮条背景改为 75% 不透明度（和默认主题的白底一样），文字不变\n- 内置主题导出逻辑调整：在 `themes/.builtin` 中保存原始副本；启动时若 `themes` 中的内置主题未被修改过，会自动更新为新版，用户修改过的主题保持不变",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 24367329,
+          "format": "7-Zip",
+          "notes": "",
+          "checksums": {"sha256": "08ecbb7e8c93c8bcc051872e7fcfe4ebed46f523765a6692dcd53cac650a8c31"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.3.0/UniversalTimer-2.3.0-Windows-x86_64.7z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.2.0",
+      "date": "2026-10-07",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 新增事件点提醒功能：\n  - 到达事件点的“提前提醒秒数”后，在屏幕上方悬浮显示事件点提醒胶囊，并以淡入淡出动画进行倒计时\n  - 倒计时结束后播放事件点全屏提醒（带闪烁动画）\n  - 事件点可在程序目录下的 `event_point_list.txt` 中配置，每行格式为 `ID;时间;事件名称;提前时间（秒）;闪烁次数`\n- 新增主题系统：\n  - 将界面样式表（QSS）从代码中独立为可自由修改的主题文件（`assets/themes/*.qss`），并按界面部位划分为不同区段\n  - 主题文件支持 `@name`、`@var` / `@var-dark`（跟随系统深浅色）以及程序计算出的尺寸变量（如 `@floating_bar_radius`）\n  - 首次运行时自动把内置主题导出到程序目录的 `themes` 文件夹，该文件夹中的主题优先于内置主题，可复制后自行修改\n  - 设置中心新增“主题”选项，切换后立即生效；修改主题文件后可通过托盘“刷新”重新加载\n  - 内置“默认”主题（与原样式完全一致），并新增“Win11”主题（跟随系统深浅色）\n- 系统托盘菜单新增“重启程序”选项，并调整了菜单选项的排列顺序\n- 新增 `debug_mode` 配置项，将原本仅在 Debug 编译下才拥有的调试功能改为由配置文件控制\n\n### 修复\n- 修复配置文件使用的 `general` 分组与 Qt 冲突的问题（分组名改为 `main`）\n\n### 变更\n- 所有 `QTimer` 类型改为 `Qt::PreciseTimer`\n- 仓库与官网 URL 中的旧用户名替换为新用户名（`0xlonger`），官网地址更新为 `longer.xin`\n- 关于界面新增开发者 `XUESHENG_XSH`，并更新了相关文案\n- README 更新版本号与项目说明，移除过期的学业提示",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 34734168,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "e6a9508162e474a69d7ebeabdcfa3b1f4781340ac71c8944dfd013e220800736"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.2.0/UniversalTimer-2.2.0-Windows-x86_64.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.1.1",
+      "date": "2026-05-30",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 修复\n- 修复通过系统托盘打开的的赞助界面可能导致的内存泄漏问题",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 35710912,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "adb9e5a3a653152674a0ad14ea76956788921a4611ed0acd5743f40c772eed92"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.1.1/Universal-Timer-v2.1.1-Windows-x86_64.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.1.0",
+      "date": "2026-05-23",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "sha256:### 新增\n- 增加更多调试和信息日志输出（Debug 模式下更详细）\n- 格式化日志输出为 `yyyy-MM-dd HH:mm:ss.zzz - [DEBUG/INFO/WARNING/CRITICAL/FATAL] - Content`\n- 日志时间格式增加毫秒，改用 24 小时制\n- 日志重定向至文件并支持彩色控制台输出\n- 设置界面重写，升级为设置中心\n- 新增关于界面\n- 新增赞助界面\n\n### 修复\n- 修复悬浮条高度 SpinBox 更新时悬浮条圆角 SpinBox 最大值未同步的问题\n\n### 变更\n- 采用 Qt 日志框架替代自定义 `writeLog()` 函数\n- 分离各个模块的代码\n- 基本移除多语言模块（由于用户群体单一）",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 35711028,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "b293a3b30c841be8f607b67991850bf23f1d9e384c1777a4f458490756c20628"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.1.0/Universal-Timer-v2.1.0-Windows-x86_64.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.2",
+      "date": "2026-04-04",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 修复\n- 补充转换为 CMake 后遗漏的 `assets/sounds/` 中的 `.wav` 文件\n- 修改播放音频的文件路径\n- 修复首次使用时欢迎界面与全屏提醒界面叠加的问题（由上次优化引入）\n- 修复输入框文字变化时部分 Label 未同步更新的问题",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 34561433,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "3aaafdf27820aef5ddcba5905d4b9a1763893a6ee927821e2fcb18bb63b41db5"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.0.2/UniversalTimer2-Windows-Release.x86_64.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.1",
+      "date": "2026-03-08",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 变更\n- 尽力消除“魔法数字”\n- 状态切换部分转为 `enum class`\n- 优化代码可读性\n- 由 `C++14` 转向 `C++20`",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 35710912,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "21fdb36e8a83d8c1c79bbcc6bcc78c9f83f3923fc9ac81208b079a4cf46eabd1"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.0.1/Universal-Timer-2_Windows_x64_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0",
+      "date": "2026-02-06",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 变更\n- 项目代码完全重写",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 34572074,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "66f6d8345b5636f4e00bc36da16098bf4c640284ef535419c48079129116a2f8"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.0.0/Universal-Timer_v2.0.0_Windows_x64_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0-beta.4",
+      "date": "2026-02-25",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 35584003,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "94f8abd23941e3dfa739595bb53248fa21df432fddff6bfa619156a8d15ce726"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.0.0-beta.4/Universal-Timer_v2.0.0-beta.4_Windows_x64_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0-beta.3",
+      "date": "2026-02-24",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 35254475,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "fae6ee7f728a94f443e870bd989d103141c42334162c2ed65f87b75d71c24930"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.0.0-beta.3/Universal-Timer_v2.0.0-beta.3_x64_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0-beta.2",
+      "date": "2026-02-13",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 25373755,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "e38795387b0377436c3fcb334ef4b9a88bd58df2127ad9beee7f992bf87167ba"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.0-Beta.2/Universal-Timer_v2.0-Beta.2_x64_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0-beta",
+      "date": "2026-02-11",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 25371852,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "95c9aa116a81098f01a4c25f25138398373ae7354e060f832d88047c169dd388"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.0-Beta/Universal-Timer_v2.0-Beta_x64_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0-alpha",
+      "date": "2026-02-09",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 23550548,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "eb77c9bdc5c9659957220f414e8cc35d43f710b36f390d74df315c11c3815649"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.0-Alpha/Universal-Timer_v2.0-Alpha_Release_x64_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.4.1",
+      "date": "2026-02-02",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 修复\n- 修复全屏提醒窗口第一次播放完动画之后，后续的全屏窗口播放动画会延迟显示窗口的问题\n- 修复全屏提醒窗口第一次播放动画时，小窗口不会隐藏的问题",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 33886270,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "444c3aaf4b2ea39c34434fa5ea404ced11fb36ee3eaf1d2ab22a38a7af7372b3"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.4.1/Universal-Timer_v1.4.1_Release_box_x64.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.4.0",
+      "date": "2026-01-18",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 新增自适应功能\n- 支持自定义播报全屏提醒的时间",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 33886221,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "9e33cd23a35e692c81d1ae967815b2d2d24ea549fa24ddf66887b597ad5882d4"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.4/Universal-Timer_v1.4_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.4.0-beta",
+      "date": "2026-01-11",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "### 新增\n- 支持自适应功能（尚处于未完成状态）\n### 变更\n- Qt 版本从 5.12.12 升级至 6.10.1\n- 将类名 `ExamCountdown_v1` 重命名为 `UniversalTimer`",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 33498864,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "734c0b3448ba9ba3b6569f014fc653df6037a94b3310a557cb98ae6b5465cbd2"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.4-Beta/Universal-timer_v1.4_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.3.0",
+      "date": "2025-08-21",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 增加多语言支持\n### 变更\n- 开源协议从 LGPL-2.1 变更为 GPL-3.0\n- 改进显示效果\n- 配置文件编码从 `GB2312` 转换为 `UTF-8`（是否带 BOM 已不可考）",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 12555126,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "efc6fd2868a37c5deca2bd7489950d4083f2fd3ddbfeaacdaf9c26dc9ad5b77d"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.3/Universal-Timer.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.2.0",
+      "date": "2025-08-16",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 增加设置按钮和小窗口文本位置随大小而改变的功能\n- 增加配置文件版本验证功能\n- 增加图标和版本信息\n\n### 修复\n- 修复全屏提醒窗口文字不会实时更新的问题\n\n### 变更\n- 稍微优化动画逻辑",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 10463838,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "e8e92536a8c58a40d9306e6045939d84a2c93ac2fb269240230a9a7cb826d6ef"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.2/Universal-Timer.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.1.0",
+      "date": "2025-07-10",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 增加通过图形化界面修改配置的功能\n- 增加通过按钮退出、跳转哔哩哔哩或 GitHub 的功能\n### 修复\n- 修复 logo 无法显示的问题",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 11170659,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "5039c46ed6075d97a79691951034eaba02d53101127ff7ffa92c7c409b88b99c"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.1/Universal-Timer.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.1.0-beta",
+      "date": "2025-06-22",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "### 新增\n- 增加配置文件可修改的项目\n- 增加通过图形化界面修改配置的功能（未完善）",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 11155721,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "c312ddaab188955e1571212acf0729de8322bb2186cbbd611529a4318a735a84"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.1-Beta/Universal-Timer.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.0.0",
+      "date": "2025-06-14",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 增加顶部窗口拖动效果\n- 增加可修改的配置文件，支持自定义显示文字、截止日期、顶部窗口显示位置等",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 11045921,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "4032c05d15ae6b77c788691f0e849f0ecfe6620ae741666adac97357e0bfa48f"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.0/Universal-Timer_v1.0.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "Huikao-Countdown 1.1.1",
+      "date": "2025-06-07",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 修复\n- 修复无法播放音效的问题",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 11036077,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "e2a36fbed98858b82e8a49bbd17c405e6e0e7293bdb3138cfdc49ed4e72ea927"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Huikao-Countdown_v1.1.1/Huikao-Countdown_Release_v1.1.1.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "Huikao-Countdown 1.1.0",
+      "date": "2025-06-07",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 增加剩余天数 ≤ 30 天时的方块闪烁及音效提醒\n- 增加剩余天数 ≤ 14 天时的音效提醒",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 10961880,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "acdbb10c99d78e77a90accff588bed81abc1fdc025647acc746540a8b3efc75c"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Huikao-Countdown_v1.1/Huikao-Countdown.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "Huikao-Countdown 1.0.0",
+      "date": "2025-05-29",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "字体需单独下载，见下方“下载字体”卡片。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 22913536,
+          "format": "EXE",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Universal-Timer/releases/download/Huikao-Countdown_v1.0/_Release_boxed.exe"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

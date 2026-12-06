@@ -1,0 +1,580 @@
+/* ============================================================
+   下载页组件样式（仅下载页引入）
+   全部复用 style.css 中的设计 token，自动适配深浅色主题
+   v2：自绘下拉框（不使用原生 <select>），不可用选项明确置灰
+   ============================================================ */
+
+.dl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
+}
+
+.dl-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    min-width: 0;
+}
+
+.dl-label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+}
+
+/* ---------------- 自绘下拉框 ---------------- */
+
+.dl-dd {
+    position: relative;
+    min-width: 0;
+}
+
+.dl-dd-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    width: 100%;
+    min-height: 44px;
+    padding: 0 var(--s-3);
+    font-size: var(--fs-sm);
+    font-family: var(--font-sans);
+    color: var(--ink);
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.dl-dd-toggle:hover:not(:disabled) {
+    border-color: var(--ink-2);
+}
+
+.dl-dd-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.dl-dd.open .dl-dd-toggle {
+    border-color: var(--primary);
+}
+
+.dl-dd-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dl-dd-chevron {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform var(--dur-fast) var(--ease);
+}
+
+.dl-dd.open .dl-dd-chevron {
+    transform: rotate(225deg) translateY(-2px);
+}
+
+/* 整级只有一个选项：置灰不可点 */
+.dl-dd-toggle:disabled,
+.dl-dd-single .dl-dd-toggle {
+    color: var(--muted);
+    background: var(--surface-2);
+    border-color: var(--line);
+    cursor: not-allowed;
+}
+
+.dl-dd-single .dl-dd-chevron {
+    opacity: 0.4;
+}
+
+/* 展开的选项面板 */
+.dl-dd-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    margin: 0;
+    padding: var(--s-1);
+    list-style: none;
+    max-height: 264px;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-2);
+}
+
+.dl-dd-menu:focus {
+    outline: none;
+}
+
+.dl-dd-option {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    user-select: none;
+}
+
+.dl-dd-option-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.dl-dd-option-mark {
+    flex: none;
+    font-size: var(--fs-xs);
+}
+
+/* 键盘/悬停高亮（仅可用选项） */
+.dl-dd-option.dl-dd-active:not(.dl-dd-disabled) {
+    background: var(--primary-soft);
+}
+
+/* 当前选中项 */
+.dl-dd-option.dl-dd-selected:not(.dl-dd-disabled) {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.dl-dd-option.dl-dd-selected:not(.dl-dd-disabled) .dl-dd-option-mark::before {
+    content: '✓';
+}
+
+/* 不可用选项：明确置灰 + 斜体 + “不可用”角标，与可用项视觉区分 */
+.dl-dd-option.dl-dd-disabled {
+    color: var(--muted);
+    opacity: 0.55;
+    font-style: italic;
+    cursor: not-allowed;
+}
+
+.dl-dd-option.dl-dd-disabled .dl-dd-option-text {
+    text-decoration: line-through;
+    text-decoration-color: var(--line-strong);
+}
+
+.dl-dd-option.dl-dd-disabled .dl-dd-option-mark::before {
+    content: '不可用';
+    font-style: normal;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: var(--r-full);
+    padding: 0 var(--s-1);
+}
+
+.dl-hint {
+    margin: 0 0 var(--s-3);
+    font-size: var(--fs-sm);
+    color: var(--warning);
+}
+
+/* 结果卡片：与 product-intro 卡片同风格 */
+.dl-result {
+    padding: var(--s-5);
+    background: var(--surface);
+    border: 1px solid var(--primary);
+    border-radius: var(--r-md);
+}
+
+.dl-result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    margin-bottom: var(--s-3);
+}
+
+.dl-result-title {
+    margin: 0;
+    font-size: var(--fs-lg);
+    color: var(--primary);
+}
+
+.dl-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 var(--s-2);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--on-primary);
+    background: var(--primary);
+    border-radius: var(--r-full);
+}
+
+.dl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+    margin: 0 0 var(--s-3);
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+}
+
+.dl-meta-warn {
+    color: var(--warning);
+    font-weight: 600;
+}
+
+/* 当前系统低于构建最低要求的警告 */
+.dl-compat-warn {
+    margin: 0 0 var(--s-3);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--danger);
+}
+
+.dl-notes {
+    margin: 0 0 var(--s-3);
+    font-size: var(--fs-sm);
+    color: var(--muted);
+}
+
+.dl-subtitle {
+    margin: 0 0 var(--s-2);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+/* 更新日志：可折叠 */
+.dl-changelog {
+    margin-bottom: var(--s-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+}
+
+.dl-changelog summary {
+    padding: var(--s-2) var(--s-3);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+}
+
+/* 更新日志正文（marked GFM 渲染结果）
+   注意：全站 ul/ol 有 list-style:none 重置，这里必须显式恢复列表标记 */
+.dl-changelog-body {
+    padding: 0 var(--s-4) var(--s-3);
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+    line-height: 1.7;
+}
+
+.dl-changelog-body > :first-child { margin-top: 0; }
+.dl-changelog-body > :last-child { margin-bottom: 0; }
+
+.dl-changelog-body p { margin: 0 0 var(--s-2); }
+
+/* 标题：h1–h6 逐级区分大小 */
+.dl-changelog-body h1,
+.dl-changelog-body h2,
+.dl-changelog-body h3,
+.dl-changelog-body h4,
+.dl-changelog-body h5,
+.dl-changelog-body h6 {
+    margin: var(--s-4) 0 var(--s-2);
+    color: var(--ink);
+    line-height: 1.4;
+}
+
+.dl-changelog-body h1 { font-size: var(--fs-xl); }
+.dl-changelog-body h2 { font-size: var(--fs-lg); }
+.dl-changelog-body h3 { font-size: var(--fs-md); }
+.dl-changelog-body h4 { font-size: var(--fs-sm); }
+.dl-changelog-body h5 { font-size: var(--fs-xs); }
+.dl-changelog-body h6 { font-size: var(--fs-xs); color: var(--muted); }
+
+/* 列表：恢复圆点与序号，支持嵌套 */
+.dl-changelog-body ul,
+.dl-changelog-body ol {
+    margin: 0 0 var(--s-2);
+    padding-left: var(--s-5);
+}
+
+.dl-changelog-body ul { list-style: disc; }
+.dl-changelog-body ul ul { list-style: circle; }
+.dl-changelog-body ul ul ul { list-style: square; }
+.dl-changelog-body ol { list-style: decimal; }
+.dl-changelog-body ol ol { list-style: lower-alpha; }
+.dl-changelog-body li + li { margin-top: var(--s-1); }
+.dl-changelog-body li > ul,
+.dl-changelog-body li > ol { margin: var(--s-1) 0 0; }
+
+/* GFM 任务列表：去掉圆点，复选框对齐 */
+.dl-changelog-body li:has(> input[type="checkbox"]) {
+    list-style: none;
+    margin-left: calc(-1 * var(--s-4));
+}
+
+.dl-changelog-body input[type="checkbox"] {
+    margin-right: var(--s-2);
+    vertical-align: middle;
+    accent-color: var(--primary);
+}
+
+/* GFM 表格 */
+.dl-changelog-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0 0 var(--s-2);
+    border-collapse: collapse;
+    font-size: var(--fs-xs);
+}
+
+.dl-changelog-body th,
+.dl-changelog-body td {
+    padding: var(--s-1) var(--s-3);
+    border: 1px solid var(--line-strong);
+    text-align: left;
+}
+
+.dl-changelog-body th {
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.dl-changelog-body blockquote {
+    margin: 0 0 var(--s-2);
+    padding: var(--s-1) var(--s-3);
+    border-left: 3px solid var(--line-strong);
+    color: var(--muted);
+}
+
+.dl-changelog-body pre {
+    margin: 0 0 var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+}
+
+.dl-changelog-body code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+}
+
+.dl-changelog-body :not(pre) > code {
+    padding: 1px var(--s-1);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+}
+
+.dl-changelog-body hr {
+    margin: var(--s-3) 0;
+    border: none;
+    border-top: 1px solid var(--line);
+}
+
+.dl-changelog-body a { color: var(--link); }
+
+.dl-changelog-body img {
+    max-width: 100%;
+    border-radius: var(--r-sm);
+}
+
+.dl-changelog-body del { color: var(--muted); }
+
+/* GitHub 警报块（marked-alert 扩展输出） */
+.dl-changelog-body .markdown-alert {
+    margin: 0 0 var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    border-left: 3px solid var(--line-strong);
+    background: var(--surface-2);
+}
+
+.dl-changelog-body .markdown-alert > :last-child { margin-bottom: 0; }
+
+.dl-changelog-body .markdown-alert-title {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin: 0 0 var(--s-1);
+    font-weight: 600;
+}
+
+.dl-changelog-body .markdown-alert-title svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.dl-changelog-body .markdown-alert-note { border-left-color: #0969da; }
+.dl-changelog-body .markdown-alert-note .markdown-alert-title { color: #0969da; }
+.dl-changelog-body .markdown-alert-tip { border-left-color: #1a7f37; }
+.dl-changelog-body .markdown-alert-tip .markdown-alert-title { color: #1a7f37; }
+.dl-changelog-body .markdown-alert-important { border-left-color: #8250df; }
+.dl-changelog-body .markdown-alert-important .markdown-alert-title { color: #8250df; }
+.dl-changelog-body .markdown-alert-warning { border-left-color: #9a6700; }
+.dl-changelog-body .markdown-alert-warning .markdown-alert-title { color: #9a6700; }
+.dl-changelog-body .markdown-alert-caution { border-left-color: #cf222e; }
+.dl-changelog-body .markdown-alert-caution .markdown-alert-title { color: #cf222e; }
+
+/* 深色主题下换用更亮的警报色，保证对比度 */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-note { border-left-color: #4493f8; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-note .markdown-alert-title { color: #4493f8; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-tip { border-left-color: #3fb950; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-tip .markdown-alert-title { color: #3fb950; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-important { border-left-color: #ab7df8; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-important .markdown-alert-title { color: #ab7df8; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-warning { border-left-color: #d29922; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-warning .markdown-alert-title { color: #d29922; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-caution { border-left-color: #f85149; }
+    :root:not([data-theme="light"]) .dl-changelog-body .markdown-alert-caution .markdown-alert-title { color: #f85149; }
+}
+
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-note { border-left-color: #4493f8; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-note .markdown-alert-title { color: #4493f8; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-tip { border-left-color: #3fb950; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-tip .markdown-alert-title { color: #3fb950; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-important { border-left-color: #ab7df8; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-important .markdown-alert-title { color: #ab7df8; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-warning { border-left-color: #d29922; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-warning .markdown-alert-title { color: #d29922; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-caution { border-left-color: #f85149; }
+html[data-theme="dark"] .dl-changelog-body .markdown-alert-caution .markdown-alert-title { color: #f85149; }
+
+/* 渲染库缺失时的纯文本兜底 */
+.dl-changelog-body.dl-md-plain {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* 校验码 */
+.dl-checksums {
+    margin-bottom: var(--s-3);
+}
+
+.dl-checksum-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-2) 0;
+    border-top: 1px dashed var(--line);
+}
+
+.dl-checksum-algo {
+    flex: none;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--muted);
+}
+
+.dl-checksum-value {
+    flex: 1 1 200px;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+    word-break: break-all;
+}
+
+.dl-copy {
+    flex: none;
+    min-height: 32px;
+    padding: 0 var(--s-3);
+    font-size: var(--fs-xs);
+}
+
+/* 提取码 */
+.dl-code-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    margin-bottom: var(--s-3);
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+}
+
+.dl-code-value {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-2);
+    padding: 2px var(--s-2);
+    border-radius: var(--r-sm);
+}
+
+/* 下载按钮 */
+.dl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+}
+
+.dl-download {
+    min-width: 220px;
+}
+
+.dl-empty {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* 静态备用链接（JS 关闭或数据加载失败时可见） */
+.dl-fallback {
+    margin: 0;
+    padding-left: var(--s-5);
+    font-size: var(--fs-sm);
+}
+
+.dl-fallback li + li {
+    margin-top: var(--s-2);
+}
+
+/* 下载页里保留的“更多版本 / 源代码”等卡片区 */
+.dl-extra {
+    margin-top: var(--s-4);
+}
+
+/* 移动端 */
+@media (max-width: 640px) {
+    .dl-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dl-result {
+        padding: var(--s-4);
+    }
+
+    .dl-download {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .dl-grid {
+        grid-template-columns: 1fr;
+    }
+}

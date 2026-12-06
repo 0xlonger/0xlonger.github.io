@@ -1,0 +1,168 @@
+{
+  "product": "QuickNorthKorea",
+  "name": "一键恩情",
+  "defaultAuthor": "龙ger_longer",
+  "releases": [
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0",
+      "date": "2026-07-05",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 新增启动时的选择界面\n### 变更\n- 使用 CMake 和 QML 重构整个项目",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 69156375,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "efd4fe748526d0cd9ac7657d174190b8bc42418654303feb65da26cf63c8e75d"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/QuickNorthKorea/releases/download/QuickNorthKorea_v2.0.0/QuickNorthKorea-v2.0.0-Windows-x86_64.zip"
+            },
+            {
+              "label": "蓝奏云",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/iuwR13ulp0yj",
+              "code": "long",
+              "notes": "访问密码：long（若有）"
+            }
+          ]
+        },
+        {
+          "os": "Android",
+          "minOsVersion": "9 (API 28)",
+          "arch": "arm64_v8a",
+          "sizeBytes": 96219139,
+          "format": "APK",
+          "notes": "",
+          "checksums": {"sha256": "30b53cc0556ed9b91be8268c64ebd5e64b426f9465013cd11d25eaf6ec05b775"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/QuickNorthKorea/releases/download/QuickNorthKorea_v2.0.0/QuickNorthKorea-v2.0.0-Android-arm64_v8a.apk"
+            },
+            {
+              "label": "蓝奏云",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/ihTcP3uojh2b",
+              "code": "long",
+              "notes": "访问密码：long（若有）"
+            }
+          ]
+        },
+        {
+          "os": "Android",
+          "minOsVersion": "9 (API 28)",
+          "arch": "armeabi_v7a",
+          "sizeBytes": 75800987,
+          "format": "APK",
+          "notes": "",
+          "checksums": {"sha256": "5d52ddcebe49ddf5d0913d3f14bb2035cdb27387dc910368616a5da162246c6f"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/QuickNorthKorea/releases/download/QuickNorthKorea_v2.0.0/QuickNorthKorea-v2.0.0-Android-armeabi_v7a.apk"
+            }
+          ]
+        },
+        {
+          "os": "Android",
+          "minOsVersion": "9 (API 28)",
+          "arch": "x86_64",
+          "sizeBytes": 99626399,
+          "format": "APK",
+          "notes": "",
+          "checksums": {"sha256": "67ad9283bc2d244407c911c0475d75e2b9cec8ed5d6dec4159db4963f689a179"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/QuickNorthKorea/releases/download/QuickNorthKorea_v2.0.0/QuickNorthKorea-v2.0.0-Android-x86_64.apk"
+            }
+          ]
+        },
+        {
+          "os": "Android",
+          "minOsVersion": "9 (API 28)",
+          "arch": "x86",
+          "size": 106093371,
+          "format": "APK",
+          "notes": "",
+          "checksums": {"sha256": "81a4ac2cab0913169bf8a0374a37a5ee3ee4433aa95787160ece0b324904a223"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/QuickNorthKorea/releases/download/QuickNorthKorea_v2.0.0/QuickNorthKorea-v2.0.0-Android-x86.apk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.1.0",
+      "date": "2025-10-07",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 变更\n- 修改“退出”为“Stop Kim!”",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 74059264,
+          "format": "EXE",
+          "notes": "",
+          "checksums": {"sha256": "2cc077960b84f8989b4f756fb01a78f33d54d6cc5bc2475dfd3180d52f7ed0d0"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/QuickNorthKorea/releases/download/QuickNorthKorea_v1.1/QuickNorthKorea_v1.1_Release_boxed.exe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.0.0",
+      "date": "2025-10-03",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 74058752,
+          "format": "EXE",
+          "notes": "",
+          "checksums": {"sha256": "c8ef01f92f782df18880583dc760768ff4592f0829440b8826c2a2b86344569c"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/QuickNorthKorea/releases/download/QuickNorthKorea_v1.0/QuickNorthKorea_v1.0_Release_boxed.exe"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

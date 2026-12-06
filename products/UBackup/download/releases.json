@@ -1,0 +1,65 @@
+{
+  "product": "UBackup",
+  "name": "U备份",
+  "defaultAuthor": "龙ger_longer",
+  "releases": [
+    {
+      "author": "龙ger_longer",
+      "version": "1.1.0",
+      "date": "2025-10-07",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 增加“设置”界面\n### 变更\n- 修改“关于”和“赞助”界面\n- 稍微调整排版。",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 9186854,
+          "notes": "",
+          "checksums": {"sha256": "c9113d5c42e46c5ef1de5779a172db5f55c9059f7137f836e546c1c0b4c49058"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/UBackup/releases/download/UBackup_v1.1/UBackup_v1.1_Release.zip"
+            },
+            {
+              "label": "蓝奏云",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/iJJlR39ez2ti"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.0.0",
+      "date": "2025-09-24",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 9574281,
+          "notes": "",
+          "checksums": {"sha256": "458e6d15b4bbde1aad2c1124916062a70d924c0e1df13669a19d8187e092c342"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/UBackup/releases/download/UBackup_v1.0/UBackup_v1.0_Release.zip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

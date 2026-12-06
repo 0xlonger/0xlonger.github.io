@@ -1,0 +1,97 @@
+{
+  "product": "NewYearCountdown",
+  "name": "解冻倒计时",
+  "defaultAuthor": "龙ger_longer",
+  "releases": [
+    {
+      "author": "龙ger_longer",
+      "version": "1.1.1",
+      "date": "2026-01-03",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 修复\n- 更正产品名和版本号",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 93723673,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "dd5f61d30b62f8c406080975500a1270d27e50a232dee6406a08be0ab1ea67e4"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/NewYearCountdown/releases/download/NewYearCountdown_v1.1.1/NewYearCountdown_v1.1.1_Release_box.zip"
+            },
+            {
+              "label": "蓝奏云",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/i84QT3f4um5a",
+              "code": "long"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.1.0",
+      "date": "2026-01-02",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 新增窗口置顶、置底选择\n### 变更\n- 修改默认字体\n- 将 .qml 文件和资源文件的 .qrc 分开\n- 从 Qt 5.12.12 转向 Qt 6.10.1",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 93723673,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "dc47f172db6b7c2e0d04823835c79b5328d39e9f8b06e0128e6408fcc0109620"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/NewYearCountdown/releases/download/NewYearCountdown_v1.1/NewYearCountdown_Release_box.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.0.0",
+      "date": "2025-12-28",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 60639457,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "0dbc61c1395690a6dec4cbdaf8db08a9b4976b726c9c8d6b2849e7a24ee2464a"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/NewYearCountdown/releases/download/NewYearCountdown_v1.0/box.zip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

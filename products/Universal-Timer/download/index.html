@@ -30,6 +30,7 @@
     </script>
     <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/download.css">
     <link rel="icon" href="/assets/images/icons/Universal-Timer/icon.png" type="image/png">
 </head>
 <body>
@@ -61,45 +62,37 @@
         <div class="container">
             <p class="eyebrow">Download / 下载</p>
                 <h1>下载万能倒计时</h1>
-            <p class="lead">选择站内压缩包或 GitHub Releases。字体需要单独下载。</p>
+            <p class="lead">自动检测你的系统并推荐合适的版本，也可手动选择。字体需单独下载。</p>
         </div>
     </header>
 
     <section id="download" class="section">
         <div class="container">
-            <h2>选择版本</h2>
-            <div class="product-intros">
-                <!-- 官方直链下载 -->
-                <a href="Universal-Timer.7z" title="点击下载最新版" class="product-intro golden">
-                    <h3>最新版-2.3.0版本</h3>
+            <h2>选择下载</h2>
+            <div id="download-app" class="dl-app">
+                <noscript><p>当前浏览器未启用 JavaScript，无法展示交互式下载选择，以下为直接下载链接：</p></noscript>
+                <ul class="dl-fallback">
+                <li><a href="https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.3.0/UniversalTimer-2.3.0-Windows-x86_64.zip">最新版 2.3.0（GitHub Releases 直链，Windows x86_64）</a></li>
+                <li><a href="fonts.zip">字体包（需单独下载）</a></li>
+                </ul>
+            </div>
+            <div class="product-intros dl-extra">
+                <a href="https://github.com/0xlonger/Universal-Timer/releases" title="更多版本" class="product-intro" target="_blank" rel="noopener">
+                    <h3>所有版本</h3>
                     <ul>
-                        <li>发布日期：2026年10月25日</li>
-                        <li>解压后文件大小：~82.9MB</li>
+                    <li>网站更新可能不及时，可前往 GitHub 查看所有版本</li>
                     </ul>
                 </a>
-                <a href="https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v2.3.0/UniversalTimer-2.3.0-Windows-x86_64.zip" title="点击下载最新版" class="product-intro golden">
-                    <h3>最新版-2.3.0版本（从 GitHub Releases 下载）</h3>
-                    <ul>
-                        <li>发布日期：2026年10月25日</li>
-                        <li>解压后文件大小：~82.9MB</li>
-                    </ul>
-                </a>
-                <a href="https://github.com/0xlonger/Universal-Timer/releases" title="点击前往GitHub查看更多版本" class="product-intro" target="_blank">
-                    <h3>更多版本</h3>
-                    <ul>
-                        <li>前往GitHub查看更多版本</li>
-                    </ul>
-                </a>
-                <a href="https://github.com/0xlonger/Universal-Timer" title="点击前往GitHub获取源代码" class="product-intro blue" target="_blank">
+                <a href="https://github.com/0xlonger/Universal-Timer" title="获取源代码" class="product-intro blue" target="_blank" rel="noopener">
                     <h3>获取源代码</h3>
                     <ul>
-                        <li>前往GitHub获取源代码(遵守GPL-3.0开源协议)</li>
+                    <li>前往GitHub获取源代码 (遵守 GPL-3.0 开源协议)</li>
                     </ul>
                 </a>
-                <a href="fonts.zip" title="点击下载字体" class="product-intro yellowgreen">
+                <a href="https://github.com/0xlonger/Universal-Timer/releases/download/Universal-Timer_v1.0/fonts.zip" title="下载字体" class="product-intro yellowgreen">
                     <h3>下载字体</h3>
                     <ul>
-                        <li>为防止侵权，字体需单独下载</li>
+                    <li>为防止侵权，字体需单独下载</li>
                     </ul>
                 </a>
             </div>
@@ -130,7 +123,7 @@
             <div class="profile">
                 <img alt="new_pointer 的头像" src="/assets/images/avatars/new_pointer.webp" class="profile_img">
                 <div class="bio">
-                    <p>new_pointer：B站UP主 | GitHub贡献者 | 曾为万能倒计时进行过开发 | 为万能倒计时宣传图和宣传片素材提供渲染</p>
+                    <p>new_pointer：B站UP主 | GitHub 贡献者 | 曾为万能倒计时进行过开发 | 为万能倒计时宣传图和宣传片素材提供渲染</p>
                     <p>简介：容我简单喵两句…</p>
                     
                     <!-- 社交媒体链接 -->
@@ -166,6 +159,7 @@
     <script src="/js/script.js"></script>
     <script src="/js/ad.js"></script>
     <script src="/js/footer.js"></script>
+    <script src="/js/download.js"></script>
 
 </body>
 </html>

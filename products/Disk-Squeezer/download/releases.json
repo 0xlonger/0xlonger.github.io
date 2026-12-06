@@ -1,0 +1,488 @@
+{
+  "product": "Disk-Squeezer",
+  "name": "硬盘榨干器",
+  "defaultAuthor": "龙ger_longer",
+  "releases": [
+    {
+      "author": "龙ger_longer",
+      "version": "3.0.0",
+      "date": "2026-07-17",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 变更（破坏性变更）\n- 项目架构完全重构，废弃旧仓库中混乱的版本目录结构与冗余的编译产物，统一代码命名规范，实现标准化工程管理\n- 由原方案切换至 QML，彻底摒弃此前复杂的视觉动效\n- Qt 版本由 5.12.12 升级至 6.10.1（Linux 平台为 6.11.0）\n- UI 风格按平台分化：\n    - Android 平台采用 QML Material 风格界面（不知道这个版本的 QML 有什么神奇的问题，所以用 Material 风格以确保显示正常）\n    - 其他平台（Windows/Linux）采用 QML FluentWinUI3 风格界面\n- 更新应用程序图标\n- 将独立仓库中的命令行版本功能合并至主程序，命令行版本仓库将停止更新\n### 新增\n- 跨平台支持：现已正式支持 Windows、Linux 和 Android 三大平台\n- 新增划区模式（Allocate Mode），实现方式采用 API 回退策略：\n    - 优先调用各平台原生 API\n     - 若均不可用，回退至 Qt 自带的通用实现方法\n### 优化\n- 写入模式效率优化\n- 命令模式效率进一步提高",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "10 1809",
+          "arch": "x86_64",
+          "sizeBytes": 60434289,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "2122d415faf2e043ad38c2b20d96c91de843ae7bc3e7030094fbd54bf87dd3ed"},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v3.0.0/Disk-Squeezer-v3.0.0-Windows-x86_64.zip"
+            }
+          ]
+        },
+        {
+          "os": "Android",
+          "minOsVersion": "9 (API 28)",
+          "arch": "arm64_v8a",
+          "sizeBytes": 64908424,
+          "format": "APK",
+          "notes": "",
+          "checksums": {"sha256": "1c218a97c4eb8ede3b7046b3efb17c95bba75adb139f145296b136e6c3067c28"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v3.0.0/Disk-Squeezer-v3.0.0-Android-arm64_v8a.apk"
+            }
+          ]
+        },
+        {
+          "os": "Android",
+          "minOsVersion": "9 (API 28)",
+          "arch": "armeabi_v7a",
+          "sizeBytes": 47848958,
+          "format": "APK",
+          "notes": "",
+          "checksums": {"sha256": "8a425144a5535fe4c32d460e2406f081f708ac6802a5e37d60321a05c2176dce"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v3.0.0/Disk-Squeezer-v3.0.0-Android-armeabi_v7a.apk"
+            }
+          ]
+        },
+        {
+          "os": "Android",
+          "minOsVersion": "9 (API 28)",
+          "arch": "x86_64",
+          "sizeBytes": 66263639,
+          "format": "APK",
+          "notes": "",
+          "checksums": {"sha256": "9df8b685f31a860088e0054037640d3631d37e13283660bfed78c9b5fc1e9d6c"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v3.0.0/Disk-Squeezer-v3.0.0-Android-x86_64.apk"
+            }
+          ]
+        },
+        {
+          "os": "Android",
+          "minOsVersion": "9 (API 28)",
+          "arch": "x86",
+          "sizeBytes": 70408230,
+          "format": "APK",
+          "notes": "",
+          "checksums": {"sha256": "ca589f0e0753637c1d32d7aab96cd77c2bb04082324074d97137aa38ac435faa"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v3.0.0/Disk-Squeezer-v3.0.0-Android-x86.apk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0",
+      "date": "2024-11-30",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 变更\n- 更改应用图标\n- GUI 框架最终定稿，界面视觉全面美化，并加入过渡动画效果\n- 精简程序体积，移除大量无用组件\n### 新增\n- 程序启动后主窗口默认自动隐藏，驻留系统托盘区\n- 退出时弹出消息提示\n### 性能\n- 命令行模式运行速度进一步提升",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 9550574,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v2.0/Disk-Squeezer_v2.0.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "CMD 命令行版 1.0.0",
+      "date": "2024-08-19",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "- 首个可以通过调用命令直接榨干的版本",
+      "notes": "命令行特殊版，现已停止更新，功能已并入 3.0 及以后的主程序。",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 980501,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（CMD 版）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uyd4j6d",
+              "code": "long"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer-Console/releases/download/Disk-Squeezer-Console_v1.0/Disk-Squeezer-Console_v1.0.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0-beta",
+      "date": "2024-08-01",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "### 变更\n- **破坏性变更**：GUI 实现方案由 Win32 API 迁移至 Qt 框架，界面渲染与交互逻辑全面重构\n### 修复\n- 修复 Alpha 版本中界面频繁无响应的问题，稳定性显著提升\n### 性能\n- 命令模式运行速度大幅优化",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 28998188,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v2.0-Beta/Disk-Squeezer_v2.0-Beta.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.5.0",
+      "date": "2024-02-15",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 变更\n- 编译工具链切换为 MSVC（Microsoft Visual C++）\n- 程序架构升级，原生支持 64 位系统运行\n### 新增\n- 界面语言支持简体中文与英文双语言切换\n- 新增“关于”选项\n### 已知问题\n- 本版本未打包 VCRuntime 运行库，如遇启动报错，请自行安装",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 51200,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v1.3/Disk-Squeezer_v1.3.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "2.0.0-alpha",
+      "date": "2023-12-02",
+      "latest": false,
+      "stable": false,
+      "variant": null,
+      "changelog": "### 新增\n- 引入图形用户界面（GUI），基于 Win32 API（`windows.h`）实现原生窗口\n- 为程序添加应用图标\n### 已知问题\n- 当前版本极不稳定，大部分功能尚未可用",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "XP SP3",
+          "arch": "x86",
+          "sizeBytes": 532480,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v2.0-Alpha/Disk-Squeezer_v2.0-Alpha.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.4.0",
+      "date": "2023-10-22",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 新增了命令模式",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "XP SP3",
+          "arch": "x86",
+          "sizeBytes": 491520,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v1.4/Disk-Squeezer_v1.4.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.3.0",
+      "date": "2023-10-14",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 新增进度条\n- 新增自定义显示内容的功能",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "XP SP3",
+          "arch": "x86",
+          "sizeBytes": 471040,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v1.3/Disk-Squeezer_v1.3.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.2.0",
+      "date": "2023-10-05",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 变更\n- 从需要输入完整路径改为仅需输入盘符",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "XP SP3",
+          "arch": "x86",
+          "sizeBytes": 471040,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v1.2/Disk-Squeezer_v1.2.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.1.0",
+      "date": "2023-09-30",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 新增\n- 新增自定义写入路径的功能",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "XP SP3",
+          "arch": "x86",
+          "sizeBytes": 471040,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v1.1/Disk-Squeezer_v1.1.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "1.0.0",
+      "date": "2023-09-23",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 变更\n- 硬盘榨干器的第一个正式版，由 Python 转向 C++",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "XP SP3",
+          "arch": "x86",
+          "sizeBytes": 460800,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_v1.0/Disk-Squeezer_v1.0.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "0.1.0",
+      "date": "2023-09-17",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "### 初始发布\n- 硬盘榨干器的诞生，使用 Python 制作",
+      "notes": "",
+      "assets": [
+        {
+          "os": "*",
+          "arch": "*",
+          "sizeBytes": 10240,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "蓝奏云（全部版本文件夹）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uybobyb",
+              "code": "long",
+              "notes": "文件夹内包含全部版本，选择对应文件下载。"
+            },
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/Disk-Squeezer/releases/download/Disk-Squeezer_Initial_Release/Disk-Squeezer_Initial_Release.zip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

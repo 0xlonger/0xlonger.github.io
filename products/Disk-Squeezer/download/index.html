@@ -30,6 +30,7 @@
     </script>
     <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/download.css">
     <link rel="icon" href="/assets/images/icons/Disk-Squeezer/icon.png" type="image/png">
 </head>
 <body>
@@ -61,47 +62,33 @@
         <div class="container">
             <p class="eyebrow">Download / 下载</p>
                 <h1>下载硬盘榨干器</h1>
-            <p class="lead">选择蓝奏云或 GitHub Releases。下载前请确认文件名与版本。</p>
+            <p class="lead">自动推荐合适的版本，也可手动选择版本、变种与下载渠道。</p>
         </div>
     </header>
 
     <!--各版本下载-->
     <section id="download_versions" class="section">
         <div class="container">
-            <h2>选择下载渠道</h2>
-            <div class="product-intros">
-                <!-- 官方下载：暂无 -->
-                <!--a href="https://dl.example.com/disk-squeezer/latest" title="点击前往官方下载" class="product-intro official" target="_blank" rel="noopener">
-                    <h3>官方下载</h3>
+            <h2>选择下载</h2>
+            <div id="download-app" class="dl-app">
+                <noscript><p>当前浏览器未启用 JavaScript，无法展示交互式下载选择，以下为直接下载链接：</p></noscript>
+                <ul class="dl-fallback">
+                <li><a href="https://lgr.lanzoue.com/b00uybobyb" target="_blank" rel="noopener">蓝奏云 · 全部版本文件夹（访问密码：long）</a></li>
+                <li><a href="https://github.com/0xlonger/Disk-Squeezer/releases" target="_blank" rel="noopener">GitHub Releases · 全部版本</a></li>
+                <li><a href="https://lgr.lanzoue.com/b00uyd4j6d" target="_blank" rel="noopener">特殊版 CMD 1.0（蓝奏云，访问密码：long，已停更）</a></li>
+                </ul>
+            </div>
+            <div class="product-intros dl-extra">
+                <a href="https://github.com/0xlonger/Disk-Squeezer/releases" title="更多版本" class="product-intro" target="_blank" rel="noopener">
+                    <h3>所有版本</h3>
                     <ul>
-                        <li>官方直链，推荐优先使用。</li>
-                        <li>如无法访问，请选择下方其他渠道。</li>
-                    </ul>
-                </a-->
-                <a href="https://lgr.lanzoue.com/b00uybobyb" title="点击前往蓝奏云下载（访问密码：long）" class="product-intro golden">
-                    <h3>下载链接（蓝奏云）</h3>
-                    <ul>
-                        <li>各版本皆在统一的文件夹中，选择版本下载即可。</li>
-                        <li>访问密码：long</li>
-                    </ul>
-                </a>
-                <a href="https://github.com/0xlonger/Disk-Squeezer/releases" title="点击前往 GitHub Releases 下载" target="_blank" class="product-intro">
-                    <h3>下载链接（GitHub Releases）</h3>
-                    <ul>
-                        <li>各版本皆在 Releases 中，选择版本下载即可。</li>
+                    <li>网站更新可能不及时，可前往 GitHub 查看所有版本</li>
                     </ul>
                 </a>
-                <a href="https://lgr.lanzoue.com/b00uyd4j6d" title="点击前往蓝奏云下载特殊版-CMD1.0版本" class="product-intro yellowgreen">
-                    <h3>特殊版-CMD1.0版本（蓝奏云）</h3>
-                    <ul>
-                        <li>硬盘榨干器的命令行版本，现已停止更新。</li>
-                        <li>访问密码：long</li>
-                    </ul>
-                </a>
-                <a href="https://github.com/0xlonger/Disk-Squeezer" title="点击前往GitHub获取源代码" target="_blank" class="product-intro blue">
+                <a href="https://github.com/0xlonger/Disk-Squeezer" title="获取源代码" class="product-intro blue" target="_blank" rel="noopener">
                     <h3>获取源代码</h3>
                     <ul>
-                        <li>前往GitHub获取源代码（遵守GPL-3.0开源协议）。</li>
+                    <li>前往GitHub获取源代码（遵守GPL-3.0开源协议）。</li>
                     </ul>
                 </a>
             </div>
@@ -142,6 +129,7 @@
     <script src="/js/script.js"></script>
     <script src="/js/ad.js"></script>
     <script src="/js/footer.js"></script>
+    <script src="/js/download.js"></script>
     
 </body>
 </html>

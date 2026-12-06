@@ -1,0 +1,41 @@
+{
+  "product": "QuickMAGA",
+  "name": "一键MAGA",
+  "defaultAuthor": "龙ger_longer",
+  "releases": [
+    {
+      "author": "龙ger_longer",
+      "version": "1.0.0",
+      "date": "2025-12-20",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "minOsVersion": "7 SP1",
+          "arch": "x86_64",
+          "sizeBytes": 47761146,
+          "format": "ZIP",
+          "notes": "",
+          "checksums": {"sha256": "d76b445223a1927a38f457f67e96491bb2451cd426ab45f05913a41e7acb7f10"},
+          "channels": [
+            {
+              "label": "GitHub Releases 直链",
+              "type": "direct",
+              "url": "https://github.com/0xlonger/QuickMAGA/releases/download/QuickMAGA_v1.0/QuickMAGA.zip"
+            },
+            {
+              "label": "蓝奏云",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/iSZVi3e6871a",
+              "code": "long"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,7 @@
     </script>
     <script>(function(){try{var t=localStorage.getItem('theme-preference');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/download.css">
     <link rel="icon" href="/assets/images/icons/UBackup/icon.png" type="image/png">
 </head>
 <body>
@@ -61,41 +62,32 @@
         <div class="container">
             <p class="eyebrow">Download / 下载</p>
                 <h1>下载U备份</h1>
-            <p class="lead">选择站内压缩包、蓝奏云或 GitHub Releases。</p>
+            <p class="lead">自动推荐合适的版本，也可手动选择下载渠道。</p>
         </div>
     </header>
 
     <!--下载-->
     <section id="download" class="section">
         <div class="container">
-            <h2>选择版本</h2>
-            <div class="product-intros">
-                <!-- 官方直链下载 -->
-                <a href="UBackup.zip" title="点击下载最新版" class="product-intro golden">
-                    <h3>最新版-1.1版本</h3>
+            <h2>选择下载</h2>
+            <div id="download-app" class="dl-app">
+                <noscript><p>当前浏览器未启用 JavaScript，无法展示交互式下载选择，以下为直接下载链接：</p></noscript>
+                <ul class="dl-fallback">
+                <li><a href="https://lgr.lanzoue.com/iJJlR39ez2ti" target="_blank" rel="noopener">最新版 1.1（蓝奏云）</a></li>
+                <li><a href="https://github.com/0xlonger/UBackup/releases" target="_blank" rel="noopener">更多版本（GitHub Releases）</a></li>
+                </ul>
+            </div>
+            <div class="product-intros dl-extra">
+                <a href="https://github.com/0xlonger/UBackup/releases" title="更多版本" class="product-intro" target="_blank" rel="noopener">
+                    <h3>所有版本</h3>
                     <ul>
-                        <li>发布日期：2025年10月7日</li>
-                        <li>解压后文件大小：20.2MB</li>
-                        <li>新增在备份开始、结束或者错误时是否提示的开关</li>
-                        <li>微调布局</li>
+                    <li>网站更新可能不及时，可前往 GitHub 查看所有版本</li>
                     </ul>
                 </a>
-                <a href="https://lgr.lanzoue.com/iJJlR39ez2ti" title="点击前往蓝奏云下载" class="product-intro golden">
-                    <h3>最新版-1.1版本（蓝奏云）</h3>
-                    <ul>
-                        <li>点击前往蓝奏云下载</li>
-                    </ul>
-                </a>
-                <a href="https://github.com/0xlonger/UBackup/releases" title="点击前往GitHub查看更多版本" class="product-intro" target="_blank">
-                    <h3>更多版本</h3>
-                    <ul>
-                        <li>前往GitHub查看更多版本</li>
-                    </ul>
-                </a>
-                <a href="https://github.com/0xlonger/UBackup" title="点击前往GitHub获取源代码" class="product-intro blue" target="_blank">
+                <a href="https://github.com/0xlonger/UBackup" title="获取源代码" class="product-intro blue" target="_blank" rel="noopener">
                     <h3>获取源代码</h3>
                     <ul>
-                        <li>前往GitHub获取源代码(遵守GPL-3.0开源协议)</li>
+                    <li>前往GitHub获取源代码(遵守GPL-3.0开源协议)</li>
                     </ul>
                 </a>
             </div>
@@ -136,5 +128,6 @@
     <script src="/js/script.js"></script>
     <script src="/js/ad.js"></script>
     <script src="/js/footer.js"></script>
+    <script src="/js/download.js"></script>
 </body>
 </html>

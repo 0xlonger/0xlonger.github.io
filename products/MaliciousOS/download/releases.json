@@ -1,0 +1,317 @@
+{
+  "product": "MaliciousOS",
+  "name": "MaliciousOS",
+  "defaultAuthor": "龙ger_longer",
+  "releases": [
+    {
+      "author": "龙ger_longer",
+      "version": "11",
+      "date": "",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "123 网盘（ISO / WIM）",
+              "type": "netdisk",
+              "url": "https://www.123912.com/s/oNPGTd-UA7P3"
+            },
+            {
+              "label": "小飞机网盘（ISO / WIM，ZIP 分卷）",
+              "type": "netdisk",
+              "url": "https://share.feijipan.com/s/HRNwXWsk"
+            },
+            {
+              "label": "蓝奏云（ISO）",
+              "type": "netdisk",
+              "url": "https://lgr.lanzoue.com/b00uzcgh9g",
+              "code": "long",
+              "notes": "ISO 共 199 个分卷，需全部下载后解压。"
+            },
+            {
+              "label": "ExRFy 云盘（ISO / WIM）",
+              "type": "netdisk",
+              "url": "https://realpan.iamexrfy.top/s/X0FA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "10",
+      "date": "",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "Huang1111 网盘（ISO）",
+              "type": "netdisk",
+              "url": "https://pan.huang1111.cn/s/YLol5hA"
+            },
+            {
+              "label": "小飞机网盘（ISO / WIM，ZIP 分卷）",
+              "type": "netdisk",
+              "url": "https://share.feijipan.com/s/HRNwXWsk"
+            },
+            {
+              "label": "123 网盘（ISO / WIM）",
+              "type": "netdisk",
+              "url": "https://www.123912.com/s/oNPGTd-UA7P3"
+            },
+            {
+              "label": "ExRFy 云盘（ISO / WIM）",
+              "type": "netdisk",
+              "url": "https://realpan.iamexrfy.top/s/X0FA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "龙ger_longer",
+      "version": "7",
+      "date": "",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "123 网盘（ISO / WIM）",
+              "type": "netdisk",
+              "url": "https://www.123912.com/s/oNPGTd-UA7P3"
+            },
+            {
+              "label": "小飞机网盘（ISO / WIM，ZIP 分卷）",
+              "type": "netdisk",
+              "url": "https://share.feijipan.com/s/HRNwXWsk"
+            },
+            {
+              "label": "ExRFy 云盘（ISO / WIM）",
+              "type": "netdisk",
+              "url": "https://realpan.iamexrfy.top/s/X0FA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "WinSxS-NT",
+      "version": "8.1",
+      "date": "",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "Huang1111 网盘（WIM）",
+              "type": "netdisk",
+              "url": "https://pan.huang1111.cn/s/75PEBHg"
+            },
+            {
+              "label": "拾光坞云盘（WIM）",
+              "type": "netdisk",
+              "url": "https://r4.sgwbox.com/fileshare/?tcid=n3686A122806D5&code=aYObsOfswtlJBmh91V_xmQA3vTLArGmNladTLnBGtgXmABkN&cmd=list",
+              "code": "5836"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "WinSxS-NT",
+      "version": "10",
+      "date": "",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "拾光坞云盘（WIM）",
+              "type": "netdisk",
+              "url": "https://r4.sgwbox.com/fileshare/?tcid=n3686A122806D5&code=aYObsOfswtlJBmh91V_xmQA3vTLArGmNladTLnBGtgXmABkN&cmd=list",
+              "code": "5836"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "360度无死角滑稽君",
+      "version": "11",
+      "date": "",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "Huang1111 网盘（WIM）",
+              "type": "netdisk",
+              "url": "https://pan.huang1111.cn/s/6ePMzSN"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "360度无死角滑稽君",
+      "version": "7",
+      "date": "",
+      "latest": false,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "123 云盘（WIM）",
+              "type": "netdisk",
+              "url": "https://www.123684.com/s/kIMQjv-1ErX"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "mougou666",
+      "version": "XP",
+      "date": "",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "123 云盘（Ghost）",
+              "type": "netdisk",
+              "url": "https://www.123865.com/s/5HCfTd-SGiLH"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "寒带gird",
+      "version": "12",
+      "date": "",
+      "latest": true,
+      "stable": true,
+      "variant": null,
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "123 云盘（ESD）",
+              "type": "netdisk",
+              "url": "https://www.123684.com/s/5HIajv-MZi4H",
+              "code": "u1vA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "乗芷",
+      "version": "10",
+      "date": "",
+      "latest": true,
+      "stable": true,
+      "variant": "Dolby 增强版",
+      "changelog": "",
+      "notes": "",
+      "assets": [
+        {
+          "os": "Windows",
+          "arch": "x86_64",
+          "size": "",
+          "notes": "",
+          "checksums": {},
+          "channels": [
+            {
+              "label": "123 云盘（WIM）",
+              "type": "netdisk",
+              "url": "https://www.123684.com/s/kcFRjv-Bvbwd"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
